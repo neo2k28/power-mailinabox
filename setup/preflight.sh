@@ -9,7 +9,7 @@ if [[ $EUID -ne 0 ]]; then
 	exit 1
 fi
 
-# Check that we are running on Debian GNU/Linux, or Ubuntu 20.04/22.04
+# Check that we are running on Debian GNU/Linux, Ubuntu 20.04/22.04, or Ubuntu 26.04
 case $(get_os_code) in
 	$OS_UNSUPPORTED)
 		echo "This version of Power Mail-in-a-Box only supports being installed on one of these operating systems:"
@@ -17,6 +17,7 @@ case $(get_os_code) in
 		echo "* Debian 11 (bullseye)"
 		echo "* Ubuntu 20.04 LTS (Focal Fossa)"
 		echo "* Ubuntu 22.04 LTS (Jammy Jellyfish)"
+		echo "* Ubuntu 26.04 LTS (Resolute Raccoon)"
 		echo
 		echo "You're running:"
 		lsb_release -ds

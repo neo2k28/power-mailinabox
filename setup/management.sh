@@ -15,8 +15,13 @@ echo "Installing Mail-in-a-Box system management daemon..."
 #
 # gcc and build tools are required to install the latest version
 # of duplicity
-apt_install python3-pip python3-gpg virtualenv certbot rsync librsync2 python3-fasteners python3-future python3-lockfile \
+apt_install python3-pip python3-gpg virtualenv certbot rsync librsync2 python3-fasteners python3-lockfile \
 			gcc python3-dev librsync-dev gettext
+
+# python3-future is a Python 2 compatibility shim and is not packaged on Ubuntu 26.04.
+if [ "$(get_os_code)" != "$OS_UBUNTU_2604" ]; then
+	apt_install python3-future
+fi
 
 apt_get_quiet remove --autoremove --purge duplicity || /bin/true
 

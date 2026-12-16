@@ -42,6 +42,7 @@ The machine this appliance will be installed on needs to have the following spec
 - - Debian GNU/Linux 11 (Bullseye)
 - - Ubuntu LTS 20.04 (Focal Fossa)
 - - Ubuntu LTS 22.04 (Jammy Jellyfish)
+- - Ubuntu LTS 26.04 (Resolute Raccoon) — port in progress on branch `ubuntu-26.04`
 
 ## Legacy Support
 The following distributions are no longer supported for the latest version, but they used to be supported at a earlier time:

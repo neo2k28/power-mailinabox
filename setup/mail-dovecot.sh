@@ -70,6 +70,11 @@ cp conf/dovecot/conf.d/15-mailboxes.conf /etc/dovecot/conf.d/
 cp conf/dovecot/conf.d/20-imap.conf /etc/dovecot/conf.d/
 cp conf/dovecot/conf.d/90-quota.conf /etc/dovecot/conf.d/
 
+# The dovecot-antispam plugin is unavailable on Ubuntu 26.04.
+if [ "$(get_os_code)" = "$OS_UBUNTU_2604" ]; then
+	sed -i 's/ antispam//' /etc/dovecot/conf.d/20-imap.conf
+fi
+
 # ### IMAP/POP
 
 # Require that passwords are sent over SSL only, and allow the usual IMAP authentication mechanisms.

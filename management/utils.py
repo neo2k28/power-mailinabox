@@ -223,6 +223,8 @@ def get_os_code():
 			return "Ubuntu2004"
 		elif version == "22.04":
 			return "Ubuntu2204"
+		elif version == "26.04":
+			return "Ubuntu2604"
 
 	return None
 

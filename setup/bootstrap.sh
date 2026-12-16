@@ -21,6 +21,7 @@ if [ ! -f /usr/bin/lsb_release ]; then
 		echo "* Debian 11 (bullseye)"
 		echo "* Ubuntu 20.04 LTS (Focal Fossa)"
 		echo "* Ubuntu 22.04 LTS (Jammy Jellyfish)"
+		echo "* Ubuntu 26.04 LTS (Resolute Raccoon)"
 		exit 1
 	fi
 
@@ -32,17 +33,22 @@ fi
 if [ -z "$TAG" ]; then
 	# Make sure we're running on the correct operating system
 	OS=$(lsb_release -d | sed 's/.*:\s*//')
-	if  [ "$OS" == "Debian GNU/Linux 11 (bullseye)" ] ||
+	if [ "$(echo $OS | grep -o 'Ubuntu 26.04')" == "Ubuntu 26.04" ]; then
+		TAG=ubuntu-26.04
+		REPO=https://github.com/neo2k28/power-mailinabox
+	elif  [ "$OS" == "Debian GNU/Linux 11 (bullseye)" ] ||
 		[ "$(echo $OS | grep -o 'Ubuntu 20.04')" == "Ubuntu 20.04" ] ||
 		[ "$(echo $OS | grep -o 'Ubuntu 22.04')" == "Ubuntu 22.04" ]
 	then
 		TAG=v60.5
+		REPO=https://github.com/ddavness/power-mailinabox
 	elif [ "$OS" == "Debian GNU/Linux 10 (buster)" ]; then
 		echo "We are going to install the last version of Power Mail-in-a-Box supporting Debian 10 (buster)."
 		echo "IF THIS IS A NEW INSTALLATION, STOP NOW, AND USE A SUPPORTED DISTRIBUTION INSTEAD (ONE OF THESE):"
 		echo "* Debian 11 (bullseye)"
 		echo "* Ubuntu 20.04 LTS (Focal Fossa)"
 		echo "* Ubuntu 22.04 LTS (Jammy Jellyfish)"
+		echo "* Ubuntu 26.04 LTS (Resolute Raccoon)"
 		echo
 		echo "IF YOU'RE UPGRADING THE BOX TO THE LATEST VERSION, PLEASE VISIT THIS PAGE FOR NOTES ON HOW TO"
 		echo "UPGRADE YOUR SISTEM TO DEBIAN 11 (bullseye)"
@@ -70,6 +76,7 @@ if [ -z "$TAG" ]; then
 		echo "* Debian 11 (bullseye)"
 		echo "* Ubuntu 20.04 LTS (Focal Fossa)"
 		echo "* Ubuntu 22.04 LTS (Jammy Jellyfish)"
+		echo "* Ubuntu 26.04 LTS (Resolute Raccoon)"
 		exit 1
 	fi
 fi
@@ -86,7 +93,7 @@ if [ ! -d $HOME/mailinabox ]; then
 	echo Downloading Mail-in-a-Box $TAG. . .
 	git clone \
 		-b $TAG --depth 1 \
-		https://github.com/ddavness/power-mailinabox \
+		${REPO:-https://github.com/ddavness/power-mailinabox} \
 		$HOME/mailinabox \
 		< /dev/null 2> /dev/null
 
@@ -97,7 +104,15 @@ fi
 cd $HOME/mailinabox
 
 # Update it.
-if [ "$TAG" != "$(git describe --tags)" ]; then
+if [ "$TAG" = "ubuntu-26.04" ]; then
+	echo Updating Mail-in-a-Box to $TAG . . .
+	git fetch --depth 1 --force --prune origin ubuntu-26.04
+	if ! git checkout -q ubuntu-26.04; then
+		echo "Update failed. Did you modify something in $(pwd)?"
+		exit 1
+	fi
+	echo
+elif [ "$TAG" != "$(git describe --tags)" ]; then
 	echo Updating Mail-in-a-Box to $TAG . . .
 	git fetch --depth 1 --force --prune origin tag $TAG
 	if ! git checkout -q $TAG; then

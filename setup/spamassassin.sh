@@ -20,7 +20,12 @@ source setup/functions.sh # load our functions
 # For more information see Debian Bug #689414:
 # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=689414
 echo "Installing SpamAssassin..."
-apt_install spampd razor pyzor dovecot-antispam libmail-dkim-perl
+apt_install spampd razor pyzor libmail-dkim-perl
+
+# dovecot-antispam is not packaged for Ubuntu 26.04. Spam is still filed by the global sieve.
+if [ "$(get_os_code)" != "$OS_UBUNTU_2604" ]; then
+	apt_install dovecot-antispam
+fi
 
 # Allow spamassassin to download new rules.
 management/editconf.py /etc/default/spamassassin \
