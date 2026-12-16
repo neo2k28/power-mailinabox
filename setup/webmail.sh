@@ -40,12 +40,12 @@ fi
 #   https://github.com/mstilkerich/rcmcarddav/releases
 # The easiest way to get the package hashes is to run this script and get the hash from
 # the error message.
-VERSION=1.6.0
-HASH=fd84b4fac74419bb73e7a3bcae1978d5589c52de
+VERSION=1.7.7
+HASH=e77b664731aef4a2acc47e403c9c8d338009fb05
 PERSISTENT_LOGIN_VERSION=version-5.3.0
-HTML5_NOTIFIER_VERSION=68d9ca194212e15b3c7225eb6085dbcf02fd13d7 # version 0.6.4+
-CARDDAV_VERSION=4.4.4
-CARDDAV_HASH=743fd6925b775f821aa8860982d2bdeec05f5d7b
+HTML5_NOTIFIER_VERSION=5d85947e16ea9cac4544c59666fe0ff13ba2a44a
+CARDDAV_VERSION=5.1.5
+CARDDAV_HASH=6b291e67f6d54700aa9dc4a9801ea85f1c8e4bcb
 
 UPDATE_KEY=$VERSION:$PERSISTENT_LOGIN_VERSION:$HTML5_NOTIFIER_VERSION:$CARDDAV_VERSION
 
@@ -243,6 +243,8 @@ php ${RCM_DIR}/bin/updatedb.sh --dir ${RCM_DIR}/SQL --package roundcube
 chown www-data:www-data $STORAGE_ROOT/mail/roundcube/roundcube.sqlite
 chmod 664 $STORAGE_ROOT/mail/roundcube/roundcube.sqlite
 
-# Enable PHP modules.
-phpenmod -v php mcrypt imap
+# Enable the imap extension when this system has it. mcrypt is not in PHP 8.5.
+if php -m 2>/dev/null | grep -qx imap; then
+	phpenmod -v "$(php_version)" imap
+fi
 restart_service php$(php_version)-fpm

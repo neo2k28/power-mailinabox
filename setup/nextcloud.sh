@@ -21,8 +21,8 @@ echo "Installing Nextcloud (contacts/calendar)..."
 #   we automatically install intermediate versions as needed.
 # * The hash is the SHA1 hash of the ZIP package, which you can find by just running this script and
 #   copying it from the error message when it doesn't match what is below.
-nextcloud_ver=24.0.7
-nextcloud_hash=7fb1afeb3c212bf5530c3d234b23bf314b47655a
+nextcloud_ver=35.0.4
+nextcloud_hash=d0fc2502ca20776264b0bbba8dce7e48653553cf
 
 # Nextcloud apps
 # --------------
@@ -33,12 +33,12 @@ nextcloud_hash=7fb1afeb3c212bf5530c3d234b23bf314b47655a
 #   https://github.com/nextcloud-releases/user_external
 # * The hash is the SHA1 hash of the ZIP package, which you can find by just running this script and
 #   copying it from the error message when it doesn't match what is below.
-contacts_ver=4.2.2
-contacts_hash=cbab9a7acdc11a9e2779c20b850bb21faec1c80f
-calendar_ver=3.5.2
-calendar_hash=dcf2cba6933dc8805ca4b4d04ed7b993ff4652a1
-user_external_ver=3.0.0
-user_external_hash=0df781b261f55bbde73d8c92da3f99397000972f
+contacts_ver=8.10.2
+contacts_hash=9e50503085890fda0dbc4c2316e0323c95241851
+calendar_ver=6.7.1
+calendar_hash=602245dac8cc819d22018baeec9c0dd186f46377
+user_external_ver=4.0.0
+user_external_hash=214497dd8691f279ba3740797c565310f0793054
 
 # Clear prior packages and install dependencies from apt.
 
@@ -46,7 +46,7 @@ user_external_hash=0df781b261f55bbde73d8c92da3f99397000972f
 apt-get purge -qq -y owncloud* 2> /dev/null || /bin/true
 
 apt_install php php-fpm \
-	php-cli php-sqlite3 php-gd php-imap php-curl php-pear curl \
+	php-cli php-sqlite3 php-gd php-curl php-pear curl \
 	php-dev php-xml php-mbstring php-zip php-apcu php-json \
 	php-intl php-imagick php-gmp php-bcmath
 
@@ -127,6 +127,8 @@ InstallNextcloud() {
 		fi
 		tar -xf /tmp/user_external.tgz -C /usr/local/lib/owncloud/apps/
 		rm /tmp/user_external.tgz
+		# Release 4.0.0 stops at Nextcloud 34. The same code runs on 35.
+		sed -i 's/max-version="34"/max-version="35"/' /usr/local/lib/owncloud/apps/user_external/appinfo/info.xml
 	fi
 
 	# Fix weird permissions.

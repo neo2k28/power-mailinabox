@@ -46,7 +46,8 @@ apt_install \
 # - https://www.dovecot.org/list/dovecot/2011-December/132455.html
 management/editconf.py /etc/dovecot/conf.d/10-master.conf \
 	default_process_limit=$(echo "$(nproc) * 250" | bc) \
-	default_vsz_limit=$(echo "$(free -tm  | tail -1 | awk '{print $2}') / 3" | bc)M \
+	default_vsz_limit=$(echo "$(free -tm  | tail -1 | awk '{print $2}') / 3" | bc)M
+management/editconf.py /etc/dovecot/conf.d/10-logging.conf \
 	log_path=/var/log/mail.log
 
 # The inotify `max_user_instances` default is 128, which constrains
@@ -54,26 +55,30 @@ management/editconf.py /etc/dovecot/conf.d/10-master.conf \
 # See http://www.dovecot.org/pipermail/dovecot/2013-March/088834.html.
 # A reboot is required for this to take effect (which we don't do as
 # as a part of setup). Test with `cat /proc/sys/fs/inotify/max_user_instances`.
-management/editconf.py /etc/sysctl.conf \
-	fs.inotify.max_user_instances=1024
+# Ubuntu 26.04 has no /etc/sysctl.conf. A drop-in is applied on boot.
+mkdir -p /etc/sysctl.d
+cat > /etc/sysctl.d/99-mailinabox.conf << EOF;
+fs.inotify.max_user_instances = 1024
+EOF
+sysctl -q -p /etc/sysctl.d/99-mailinabox.conf || true
 
-# Set the location where we'll store user mailboxes. '%d' is the domain name and '%n' is the
-# username part of the user's email address. We'll ensure that no bad domains or email addresses
-# are created within the management daemon.
+# Set the location where we'll store user mailboxes. Dovecot 2.4 no longer
+# accepts mail_location or the old one-letter variables. %{user|domain} is the
+# domain and %{user|username} is the local part. The management daemon rejects
+# mailbox names that would escape this directory.
 management/editconf.py /etc/dovecot/conf.d/10-mail.conf \
-	mail_location=maildir:$STORAGE_ROOT/mail/mailboxes/%d/%n \
+	mail_driver=maildir \
+	"mail_home=$STORAGE_ROOT/mail/mailboxes/%{user|domain}/%{user|username}" \
+	"mail_path=$STORAGE_ROOT/mail/mailboxes/%{user|domain}/%{user|username}" \
+	"mail_inbox_path=$STORAGE_ROOT/mail/mailboxes/%{user|domain}/%{user|username}" \
 	mail_privileged_group=mail \
 	first_valid_uid=0
 
 # Create, subscribe, and mark as special folders: INBOX, Drafts, Sent, Trash, Spam and Archive.
+cp conf/dovecot/conf.d/15-plugins.conf /etc/dovecot/conf.d/
 cp conf/dovecot/conf.d/15-mailboxes.conf /etc/dovecot/conf.d/
 cp conf/dovecot/conf.d/20-imap.conf /etc/dovecot/conf.d/
 cp conf/dovecot/conf.d/90-quota.conf /etc/dovecot/conf.d/
-
-# The dovecot-antispam plugin is unavailable on Ubuntu 26.04.
-if [ "$(get_os_code)" = "$OS_UBUNTU_2604" ]; then
-	sed -i 's/ antispam//' /etc/dovecot/conf.d/20-imap.conf
-fi
 
 # ### IMAP/POP
 
@@ -81,7 +86,7 @@ fi
 # The LOGIN mechanism is supposedly for Microsoft products like Outlook to do SMTP login (I guess
 # since we're using Dovecot to handle SMTP authentication?).
 management/editconf.py /etc/dovecot/conf.d/10-auth.conf \
-	disable_plaintext_auth=yes \
+	auth_allow_cleartext=no \
 	"auth_mechanisms=plain login"
 
 # Enable SSL, specify the location of the SSL certificate and private key files.
@@ -89,13 +94,11 @@ management/editconf.py /etc/dovecot/conf.d/10-auth.conf \
 # except that the current version of Dovecot does not have a TLSv1.3 setting, so we only use TLSv1.2.
 management/editconf.py /etc/dovecot/conf.d/10-ssl.conf \
 	ssl=required \
-	"ssl_cert=<$STORAGE_ROOT/ssl/ssl_certificate.pem" \
-	"ssl_key=<$STORAGE_ROOT/ssl/ssl_private_key.pem" \
-	"ssl_min_protocol=TLSv1.2" \
+	ssl_server_cert_file=$STORAGE_ROOT/ssl/ssl_certificate.pem \
+	ssl_server_key_file=$STORAGE_ROOT/ssl/ssl_private_key.pem \
+	ssl_min_protocol=TLSv1.2 \
 	"ssl_cipher_list=ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384" \
-	"ssl_prefer_server_ciphers=no" \
-	"ssl_dh_parameters_length=2048" \
-	"ssl_dh=<$STORAGE_ROOT/ssl/dh2048.pem"
+	ssl_server_dh_file=$STORAGE_ROOT/ssl/dh2048.pem
 
 # Disable in-the-clear IMAP/POP because there is no reason for a user to transmit
 # login credentials outside of an encrypted connection. Only the over-TLS versions
@@ -118,7 +121,7 @@ management/editconf.py /etc/dovecot/conf.d/20-imap.conf \
 # For new POP3 servers, the easiest way to set up UIDLs is to use IMAP's UIDVALIDITY
 # and UID values, the default in Dovecot.
 management/editconf.py /etc/dovecot/conf.d/20-pop3.conf \
-	pop3_uidl_format="%08Xu%08Xv"
+	"pop3_uidl_format=%{uidvalidity | hex(8)}%{uid | hex(8)}"
 
 # ### LDA (LMTP)
 
@@ -138,7 +141,7 @@ service lmtp {
   #  group = postfix
   #}
   inet_listener lmtp {
-    address = 127.0.0.1
+    listen = 127.0.0.1
     port = 10026
   }
 }
@@ -147,12 +150,9 @@ service lmtp {
 # for Nextcloud to do imap authentication. (See #1577)
 service imap-login {
   inet_listener imap {
-    address = 127.0.0.1
+    listen = 127.0.0.1
     port = 143
   }
-}
-protocol imap {
-  mail_max_userip_connections = 40
 }
 EOF
 
@@ -163,37 +163,42 @@ management/editconf.py /etc/dovecot/conf.d/15-lda.conf \
 
 # ### Sieve
 
-# Enable the Dovecot sieve plugin which let's users run scripts that process
-# mail as it comes in.
-sed -i "s/#mail_plugins = .*/mail_plugins = \$mail_plugins sieve/" /etc/dovecot/conf.d/20-lmtp.conf
-
-# Configure sieve. We'll create a global script that moves mail marked
-# as spam by Spamassassin into the user's Spam folder.
-#
-# * `sieve_before`: The path to our global sieve which handles moving spam to the Spam folder.
-#
-# * `sieve_before2`: The path to our global sieve directory for sieve which can contain .sieve files
-# to run globally for every user before their own sieve files run.
-#
-# * `sieve_after`: The path to our global sieve directory which can contain .sieve files
-# to run globally for every user after their own sieve files run.
-#
-# * `sieve`: The path to the user's main active script. ManageSieve will create a symbolic
-# link here to the actual sieve script. It should not be in the mailbox directory
-# (because then it might appear as a folder) and it should not be in the sieve_dir
-# (because then I suppose it might appear to the user as one of their scripts).
-# * `sieve_dir`: Directory for :personal include scripts for the include extension. This
-# is also where the ManageSieve service stores the user's scripts.
-cat > /etc/dovecot/conf.d/99-local-sieve.conf << EOF;
-plugin {
-  sieve_before = /etc/dovecot/sieve-spam.sieve
-  sieve_before2 = $STORAGE_ROOT/mail/sieve/global_before
-  sieve_after = $STORAGE_ROOT/mail/sieve/global_after
-  sieve = $STORAGE_ROOT/mail/sieve/%d/%n.sieve
-  sieve_dir = $STORAGE_ROOT/mail/sieve/%d/%n
-  sieve_redirect_envelope_from = recipient
-  sieve_vacation_send_from_recipient = yes
+# Enable the Dovecot sieve plugin, which lets users run scripts that process
+# mail as it comes in. Dovecot 2.4 loads plugins from a boolean list.
+cat > /etc/dovecot/conf.d/20-lmtp.conf << EOF;
+protocol lmtp {
+  mail_plugins {
+    quota = yes
+    sieve = yes
+  }
 }
+EOF
+
+# Configure sieve. A global script moves mail marked as spam into the Spam
+# folder before the user's own script runs. ManageSieve stores personal scripts
+# outside the mailbox so they are not shown as IMAP folders.
+cat > /etc/dovecot/conf.d/99-local-sieve.conf << EOF;
+sieve_script before-spam {
+  type = before
+  driver = file
+  path = /etc/dovecot/sieve-spam.sieve
+}
+sieve_script before-global {
+  type = before
+  driver = file
+  path = $STORAGE_ROOT/mail/sieve/global_before
+}
+sieve_script after-global {
+  type = after
+  driver = file
+  path = $STORAGE_ROOT/mail/sieve/global_after
+}
+sieve_script personal {
+  driver = file
+  path = $STORAGE_ROOT/mail/sieve/%{user|domain}/%{user|username}
+  active_path = $STORAGE_ROOT/mail/sieve/%{user|domain}/%{user|username}.sieve
+}
+sieve_redirect_envelope_from = recipient
 EOF
 
 # Copy the global sieve script into where we've told Dovecot to look for it. Then
@@ -210,13 +215,13 @@ chmod -R o-rwx /etc/dovecot
 
 # Ensure mailbox files have a directory that exists and are owned by the mail user.
 mkdir -p $STORAGE_ROOT/mail/mailboxes
-chown -R mail.mail $STORAGE_ROOT/mail/mailboxes
+chown -R mail:mail $STORAGE_ROOT/mail/mailboxes
 
 # Same for the sieve scripts.
 mkdir -p $STORAGE_ROOT/mail/sieve
 mkdir -p $STORAGE_ROOT/mail/sieve/global_before
 mkdir -p $STORAGE_ROOT/mail/sieve/global_after
-chown -R mail.mail $STORAGE_ROOT/mail/sieve
+chown -R mail:mail $STORAGE_ROOT/mail/sieve
 
 # Allow the IMAP/POP ports in the firewall.
 ufw_allow imaps

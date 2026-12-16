@@ -13,23 +13,16 @@ echo "Installing Mail-in-a-Box system management daemon..."
 # certbot installs EFF's certbot which we use to
 # provision free TLS certificates.
 #
-# gcc and build tools are required to install the latest version
-# of duplicity
-apt_install python3-pip python3-gpg virtualenv certbot rsync librsync2 python3-fasteners python3-lockfile \
-			gcc python3-dev librsync-dev gettext
+# gcc and Python headers are kept so pip can build wheels that have no
+# binary for this Python. Duplicity itself comes from Ubuntu: 3.0.6 is
+# built for Python 3.14. librsync2 was renamed to librsync2t64.
+apt_install python3-pip python3-gpg virtualenv certbot rsync duplicity librsync2t64 python3-fasteners python3-lockfile \
+			gcc python3-dev gettext
 
-# python3-future is a Python 2 compatibility shim and is not packaged on Ubuntu 26.04.
-if [ "$(get_os_code)" != "$OS_UBUNTU_2604" ]; then
-	apt_install python3-future
-fi
-
-apt_get_quiet remove --autoremove --purge duplicity || /bin/true
-
-# Duplicity does the actual backups.
-# b2sdk is used for backblaze backups.
-# boto3 is used for amazon aws backups.
-# Both are installed outside the pipenv, so they can be used by duplicity
-hide_output pip3 install --upgrade b2sdk boto3 duplicity
+# b2sdk is used for Backblaze backups.
+# boto3 is used for Amazon S3 backups.
+# Both are installed outside the virtualenv so the system duplicity can import them.
+hide_output pip3 install --upgrade b2sdk boto3
 
 # Create a virtualenv for the installation of Python 3 packages
 # used by the management daemon.
@@ -59,7 +52,7 @@ hide_output $venv/bin/pip install --upgrade \
 	rtyaml "email_validator>=1.0.0" "exclusiveprocess" \
 	flask dnspython python-dateutil expiringdict gunicorn \
 	qrcode[pil] pyotp \
-	"idna>=2.0.0" "cryptography==2.2.2" boto psutil postfix-mta-sts-resolver boto3 b2sdk
+	"idna>=2.0.0" cryptography psutil postfix-mta-sts-resolver boto3 b2sdk
 
 # Make the venv use the packaged gpgme bindings (the ones pip provides are severely out-of-date)
 if [ ! -d $venv/lib/python$(python_version)/site-packages/gpg/ ]; then

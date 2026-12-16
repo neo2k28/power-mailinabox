@@ -15,15 +15,20 @@ source /etc/mailinabox.conf # load global vars
 
 # Prereqs.
 
+if ! php -m 2>/dev/null | grep -qx imap; then
+	echo "Skipping Z-Push because the PHP imap extension is not loaded."
+	return 0 2>/dev/null || exit 0
+fi
+
 echo "Installing Z-Push (Exchange/ActiveSync server)..."
 apt_install \
-       php-soap php-imap libawl-php php-xml
+       php-soap libawl-php php-xml
 
-phpenmod -v php imap
+phpenmod -v "$(php_version)" imap
 
 # Copy Z-Push into place.
-VERSION=2.6.2
-TARGETHASH=f0e8091a8030e5b851f5ba1f9f0e1a05b8762d80
+VERSION=2.8.0
+TARGETHASH=32cda22c06db369ac70ecf1ff2b64efcf1b3ae0c
 needs_update=0 #NODOC
 if [ ! -f /usr/local/lib/z-push/version ]; then
 	needs_update=1 #NODOC
