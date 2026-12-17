@@ -4,6 +4,13 @@
 
 source setup/functions.sh # load our functions
 
+# A minimal Ubuntu image does not ship these, and preflight needs them
+# before the rest of the package installation.
+if [ ! -x /usr/bin/lsb_release ] || ! command -v hostname >/dev/null 2>&1; then
+	apt-get update
+	DEBIAN_FRONTEND=noninteractive apt-get install -y lsb-release hostname
+fi
+
 # Check system setup: Are we running as root on Ubuntu 18.04 on a
 # machine with enough memory? Is /tmp mounted with exec.
 # If not, this shows an error and exits.
