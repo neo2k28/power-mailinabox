@@ -1,0 +1,2560 @@
++ source setup/functions.sh
+++ set -euo pipefail
+++ export OS_UNSUPPORTED=0
+++ OS_UNSUPPORTED=0
+++ export OS_DEBIAN_10=1
+++ OS_DEBIAN_10=1
+++ export OS_UBUNTU_2004=2
+++ OS_UBUNTU_2004=2
+++ export OS_DEBIAN_11=3
+++ OS_DEBIAN_11=3
+++ export OS_UBUNTU_2204=4
+++ OS_UBUNTU_2204=4
+++ export OS_UBUNTU_2604=5
+++ OS_UBUNTU_2604=5
++ missing=
++ for cmd in lsb_release hostname sudo ip curl python3
++ command -v lsb_release
++ for cmd in lsb_release hostname sudo ip curl python3
++ command -v hostname
++ for cmd in lsb_release hostname sudo ip curl python3
++ command -v sudo
++ for cmd in lsb_release hostname sudo ip curl python3
++ command -v ip
++ for cmd in lsb_release hostname sudo ip curl python3
++ command -v curl
++ for cmd in lsb_release hostname sudo ip curl python3
++ command -v python3
++ '[' -n '' ']'
++ source setup/preflight.sh
+++ source setup/functions.sh
++++ set -euo pipefail
++++ export OS_UNSUPPORTED=0
++++ OS_UNSUPPORTED=0
++++ export OS_DEBIAN_10=1
++++ OS_DEBIAN_10=1
++++ export OS_UBUNTU_2004=2
++++ OS_UBUNTU_2004=2
++++ export OS_DEBIAN_11=3
++++ OS_DEBIAN_11=3
++++ export OS_UBUNTU_2204=4
++++ OS_UBUNTU_2204=4
++++ export OS_UBUNTU_2604=5
++++ OS_UBUNTU_2604=5
+++ [[ 0 -ne 0 ]]
+++ case $(get_os_code) in
++++ get_os_code
+++++ lsb_release -is
++++ ID=Ubuntu
+++++ lsb_release -rs
++++ VER=26.04
++++ [[ Ubuntu == Debian ]]
++++ [[ Ubuntu == Ubuntu ]]
++++ [[ 26.04 == 20\.04 ]]
++++ [[ 26.04 == 22\.04 ]]
++++ [[ 26.04 == 26\.04 ]]
++++ echo 5
++++ return 0
++++ head -n 1 /proc/meminfo
++++ awk '{print $2}'
+++ TOTAL_PHYSICAL_MEM=16077528
+++ '[' 16077528 -lt 490000 ']'
+++ '[' 16077528 -lt 750000 ']'
++++ grep '/tmp.*noexec' /proc/mounts
++++ /bin/true
+++ MOUNTED_TMP_AS_NO_EXEC=
+++ '[' -n '' ']'
+++ '[' -e /root/.wgetrc ']'
++++ uname -m
+++ ARCHITECTURE=x86_64
+++ '[' x86_64 '!=' x86_64 ']'
++ apt-get update
+Get:1 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+Get:2 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]
+Get:3 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [840 kB]
+Get:4 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+Get:5 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+Get:6 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
+Get:7 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1061 kB]
+Get:8 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]
+Get:9 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [779 kB]
+Get:10 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [54.1 kB]
+Get:11 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
+Get:12 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
+Get:13 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1222 kB]
+Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [615 kB]
+Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [40.9 kB]
+Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [873 kB]
+Get:17 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
+Fetched 28.6 MB in 2s (14.1 MB/s)
+Reading package lists...
++ apt_get_quiet install locales
++ DEBIAN_FRONTEND=noninteractive
++ hide_output apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install locales
+++ mktemp
++ OUTPUT=/tmp/tmp.i7Hx3Azm5N
++ set +e
++ apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install locales
++ E=0
++ set -e
++ '[' 0 '!=' 0 ']'
++ rm -f /tmp/tmp.i7Hx3Azm5N
++ locale -a
++ grep en_US.utf8
++ echo 'Generating locales...'
++ echo 'en_US.UTF-8 UTF-8'
+Generating locales...
++ hide_output locale-gen
+++ mktemp
++ OUTPUT=/tmp/tmp.BGgqOVJ6nj
++ set +e
++ locale-gen
++ E=0
++ set -e
++ '[' 0 '!=' 0 ']'
++ rm -f /tmp/tmp.BGgqOVJ6nj
++ export LANGUAGE=en_US.UTF-8
++ LANGUAGE=en_US.UTF-8
++ export LC_ALL=en_US.UTF-8
++ LC_ALL=en_US.UTF-8
++ export LANG=en_US.UTF-8
++ LANG=en_US.UTF-8
++ export LC_TYPE=en_US.UTF-8
++ LC_TYPE=en_US.UTF-8
++ export NCURSES_NO_UTF8_ACS=1
++ NCURSES_NO_UTF8_ACS=1
++ '[' -f /etc/mailinabox.conf ']'
++ FIRST_TIME_SETUP=1
++ cat
+++ pwd
++ chmod 744 /usr/local/sbin/mailinabox
++ source setup/questions.sh
+++ '[' -z 1 ']'
+++ '[' -z box.example.com ']'
+++ '[' -z auto ']'
+++ '[' -z auto ']'
+++ '[' -z '' ']'
++++ get_default_privateip 4
++++ target=8.8.8.8
++++ '[' 4 == 6 ']'
+++++ ip -4 -o route get 8.8.8.8
+++++ grep -v unreachable
++++ route='8.8.8.8 via 172.17.0.1 dev eth0 src 172.17.0.2 uid 0 \    cache '
+++++ echo 8.8.8.8 via 172.17.0.1 dev eth0 src 172.17.0.2 uid 0 '\' cache
+++++ sed 's/.* src \([^ ]*\).*/\1/'
++++ address=172.17.0.2
++++ [[ 4 == 6 ]]
++++ echo 172.17.0.2
+++ PRIVATE_IP=172.17.0.2
+++ '[' -z '' ']'
++++ get_default_privateip 6
++++ target=8.8.8.8
++++ '[' 6 == 6 ']'
++++ target=2001:4860:4860::8888
+++++ ip -6 -o route get 2001:4860:4860::8888
+++++ grep -v unreachable
++++ route=
+++++ echo
+++++ sed 's/.* src \([^ ]*\).*/\1/'
++++ address=
++++ [[ 6 == 6 ]]
++++ [[ '' == fe80:* ]]
++++ echo
+++ PRIVATE_IPV6=
+++ [[ -z 172.17.0.2 ]]
+++ '[' auto = auto ']'
++++ get_publicip_from_web_service 4
++++ curl -4 --fail --silent --max-time 15 icanhazip.com
+++ PUBLIC_IP=52.7.11.124
+++ '[' auto = auto ']'
++++ get_publicip_from_web_service 6
++++ curl -6 --fail --silent --max-time 15 icanhazip.com
++++ /bin/true
+++ PUBLIC_IPV6=
+++ '[' box.example.com = auto ']'
+++ '[' -z '' ']'
++++ [[ -z '' ]]
++++ echo user-data
+++ STORAGE_USER=user-data
+++ '[' -z '' ']'
++++ [[ -z '' ]]
++++ echo /home/user-data
+++ STORAGE_ROOT=/home/user-data
+++ echo
+++ echo 'Primary Hostname: box.example.com'
+++ echo 'Public IP Address: 52.7.11.124'
+++ '[' '!' -z '' ']'
+++ '[' 172.17.0.2 '!=' 52.7.11.124 ']'
+++ echo 'Private IP Address: 172.17.0.2'
+
+Primary Hostname: box.example.com
+Public IP Address: 52.7.11.124
+Private IP Address: 172.17.0.2
+++ '[' '' '!=' '' ']'
+++ '[' -f /usr/bin/git ']'
+
+++ echo
++ '[' -z '' ']'
++ '[' -z 1 ']'
++ id -u user-data
++ useradd -m user-data
++ '[' '!' -d /home/user-data ']'
++ f=/home/user-data
++ [[ /home/user-data != / ]]
++ chmod a+rx /home/user-data
+++ dirname /home/user-data
++ f=/home
++ [[ /home != / ]]
++ chmod a+rx /home
+++ dirname /home
++ f=/
++ [[ / != / ]]
++ '[' '!' -f /home/user-data/mailinabox.version ']'
++ setup/migrate.py --current
++ chown user-data.user-data /home/user-data/mailinabox.version
+chown: warning: '.' should be ':': 'user-data.user-data'
++ chmod 751 /home/user-data
++ cat
++ source setup/system.sh
+++ source /etc/mailinabox.conf
++++ STORAGE_USER=user-data
++++ STORAGE_ROOT=/home/user-data
++++ PRIMARY_HOSTNAME=box.example.com
++++ PUBLIC_IP=52.7.11.124
++++ PUBLIC_IPV6=
++++ PRIVATE_IP=172.17.0.2
++++ PRIVATE_IPV6=
++++ GNUPGHOME=/home/user-data/.gnupg/
++++ PGPKEY=
++++ MTA_STS_MODE=enforce
+++ source setup/functions.sh
++++ set -euo pipefail
++++ export OS_UNSUPPORTED=0
++++ OS_UNSUPPORTED=0
++++ export OS_DEBIAN_10=1
++++ OS_DEBIAN_10=1
++++ export OS_UBUNTU_2004=2
++++ OS_UBUNTU_2004=2
++++ export OS_DEBIAN_11=3
++++ OS_DEBIAN_11=3
++++ export OS_UBUNTU_2204=4
++++ OS_UBUNTU_2204=4
++++ export OS_UBUNTU_2604=5
++++ OS_UBUNTU_2604=5
+++ echo box.example.com
+++ hostname box.example.com
+++ grep -qE '[[:space:]]box.example.com([[:space:]]|$)' /etc/hosts
+++ mkdir -p /etc/sysctl.d
+++ printf '%s\n' 'net.ipv6.conf.lo.disable_ipv6 = 0'
+++ hide_output sysctl --system
++++ mktemp
+++ OUTPUT=/tmp/tmp.ileHzSDpqk
+++ set +e
+++ sysctl --system
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.ileHzSDpqk
+++ chmod g-w /etc /etc/default /usr
++++ cat /proc/swaps
++++ tail -n+2
+++ SWAP_MOUNTED=$'/dev/zram0                              partition\t3145724\t\t0\t\t-1'
++++ grep swap /etc/fstab
++++ /bin/true
+++ SWAP_IN_FSTAB=
++++ grep '\/ .*btrfs' /proc/mounts
++++ /bin/true
+++ ROOT_IS_BTRFS=
++++ head -n 1 /proc/meminfo
++++ awk '{print $2}'
+++ TOTAL_PHYSICAL_MEM=16077528
++++ df / --output=avail
++++ tail -n 1
+++ AVAILABLE_DISK_SPACE=94178928
+++ '[' -z $'/dev/zram0                              partition\t3145724\t\t0\t\t-1' ']'
+++ management/editconf.py /etc/systemd/journald.conf MaxRetentionSec=10day
+Updating system packages...
+++ echo Updating system packages...
+++ hide_output apt-get update
++++ mktemp
+++ OUTPUT=/tmp/tmp.Hly3QsP2Uf
+++ set +e
+++ apt-get update
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.Hly3QsP2Uf
+++ apt_get_quiet upgrade
+++ DEBIAN_FRONTEND=noninteractive
+++ hide_output apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew upgrade
++++ mktemp
+++ OUTPUT=/tmp/tmp.yWokNfzne6
+++ set +e
+++ apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew upgrade
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.yWokNfzne6
+++ apt_get_quiet autoremove
+++ DEBIAN_FRONTEND=noninteractive
+++ hide_output apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew autoremove
++++ mktemp
+++ OUTPUT=/tmp/tmp.wbIgb1mTsn
+++ set +e
+++ apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew autoremove
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.wbIgb1mTsn
+Installing system packages...
+++ echo Installing system packages...
+++ apt_install python3 python3-dev python3-pip python3-setuptools netcat-openbsd wget curl git sudo coreutils bc file pollinate openssh-client unzip unattended-upgrades cron fail2ban rsyslog
+++ apt_get_quiet install python3 python3-dev python3-pip python3-setuptools netcat-openbsd wget curl git sudo coreutils bc file pollinate openssh-client unzip unattended-upgrades cron fail2ban rsyslog
+++ DEBIAN_FRONTEND=noninteractive
+++ hide_output apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install python3 python3-dev python3-pip python3-setuptools netcat-openbsd wget curl git sudo coreutils bc file pollinate openssh-client unzip unattended-upgrades cron fail2ban rsyslog
++++ mktemp
+++ OUTPUT=/tmp/tmp.OTtacJTvy0
+++ set +e
+++ apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install python3 python3-dev python3-pip python3-setuptools netcat-openbsd wget curl git sudo coreutils bc file pollinate openssh-client unzip unattended-upgrades cron fail2ban rsyslog
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.OTtacJTvy0
++++ get_os_code
+++++ lsb_release -is
++++ ID=Ubuntu
+++++ lsb_release -rs
++++ VER=26.04
++++ [[ Ubuntu == Debian ]]
++++ [[ Ubuntu == Ubuntu ]]
++++ [[ 26.04 == 20\.04 ]]
++++ [[ 26.04 == 22\.04 ]]
++++ [[ 26.04 == 26\.04 ]]
++++ echo 5
++++ return 0
+++ '[' 5 = 5 ']'
+++ apt_install systemd-timesyncd
+++ apt_get_quiet install systemd-timesyncd
+++ DEBIAN_FRONTEND=noninteractive
+++ hide_output apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install systemd-timesyncd
++++ mktemp
+++ OUTPUT=/tmp/tmp.Fy7lUgmVDM
+++ set +e
+++ apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install systemd-timesyncd
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.Fy7lUgmVDM
+++ '[' -f /etc/update-manager/release-upgrades ']'
+++ '[' -z 1 ']'
+++ '[' '!' -f /etc/timezone ']'
+++ echo 'Setting timezone to UTC.'
+++ echo Etc/UTC
+Setting timezone to UTC.
+++ restart_service rsyslog
+++ hide_output service rsyslog restart
++++ mktemp
+++ OUTPUT=/tmp/tmp.kcJSAY8Hi3
+++ set +e
+++ service rsyslog restart
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.kcJSAY8Hi3
+++ echo Initializing system random number generator...
+++ dd if=/dev/random of=/dev/urandom bs=1 count=32
+Initializing system random number generator...
+++ pollinate -q -r --strict
+++ pollinate -q -r -s entropy.ubuntu.com
+++ true
+++ '[' '!' -f /root/.ssh/id_rsa_miab ']'
+Creating SSH key for backup…
+++ echo 'Creating SSH key for backup…'
+++ ssh-keygen -t rsa -b 2048 -a 100 -f /root/.ssh/id_rsa_miab -N '' -q
+++ cat
+++ '[' -z 1 ']'
+++ apt_install bind9
+++ apt_get_quiet install bind9
+++ DEBIAN_FRONTEND=noninteractive
+++ hide_output apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install bind9
++++ mktemp
+++ OUTPUT=/tmp/tmp.QkzY2sLMS9
+++ set +e
+++ apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install bind9
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.QkzY2sLMS9
+++ touch /etc/default/bind9
+++ touch /etc/default/named
+++ management/editconf.py /etc/default/bind9 'OPTIONS="-u bind -4"'
+++ management/editconf.py /etc/default/named 'OPTIONS="-u bind -4"'
+++ grep -q 'listen-on ' /etc/bind/named.conf.options
+++ sed -i 's/^}/\n\tlisten-on { 127.0.0.1; };\n}/' /etc/bind/named.conf.options
+++ grep -q 'max-recursion-queries ' /etc/bind/named.conf.options
+++ sed -i 's/^}/\n\tmax-recursion-queries 100;\n}/' /etc/bind/named.conf.options
+++ rm -f /etc/resolv.conf
+++ :
+++ '[' -f /etc/systemd/resolved.conf ']'
+++ echo 'nameserver 127.0.0.1'
+++ restart_service bind9
+++ hide_output service bind9 restart
++++ mktemp
+++ OUTPUT=/tmp/tmp.tRuAx7HfYY
+++ set +e
+++ service bind9 restart
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.tRuAx7HfYY
+++ systemctl cat systemd-resolved.service
+++ rm -f /etc/fail2ban/jail.local
+++ rm -f /etc/fail2ban/jail.d/defaults-debian.conf
+++ cat conf/fail2ban/jails.conf
+++ sed s/PUBLIC_IPV6//g
+++ sed s/PUBLIC_IP/52.7.11.124/g
+++ sed s#STORAGE_ROOT#/home/user-data#
+++ cp -f conf/fail2ban/filter.d/dovecotimap.conf conf/fail2ban/filter.d/miab-management-daemon.conf conf/fail2ban/filter.d/miab-munin.conf conf/fail2ban/filter.d/miab-owncloud.conf conf/fail2ban/filter.d/miab-postfix-submission.conf conf/fail2ban/filter.d/miab-roundcube.conf /etc/fail2ban/filter.d/
+++ restart_service fail2ban
+++ hide_output service fail2ban restart
++++ mktemp
+++ OUTPUT=/tmp/tmp.SDl3DDV1oB
+++ set +e
+++ service fail2ban restart
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.SDl3DDV1oB
++ source setup/ssl.sh
+++ source setup/functions.sh
++++ set -euo pipefail
++++ export OS_UNSUPPORTED=0
++++ OS_UNSUPPORTED=0
++++ export OS_DEBIAN_10=1
++++ OS_DEBIAN_10=1
++++ export OS_UBUNTU_2004=2
++++ OS_UBUNTU_2004=2
++++ export OS_DEBIAN_11=3
++++ OS_DEBIAN_11=3
++++ export OS_UBUNTU_2204=4
++++ OS_UBUNTU_2204=4
++++ export OS_UBUNTU_2604=5
++++ OS_UBUNTU_2604=5
+++ source /etc/mailinabox.conf
++++ STORAGE_USER=user-data
++++ STORAGE_ROOT=/home/user-data
++++ PRIMARY_HOSTNAME=box.example.com
++++ PUBLIC_IP=52.7.11.124
++++ PUBLIC_IPV6=
++++ PRIVATE_IP=172.17.0.2
++++ PRIVATE_IPV6=
++++ GNUPGHOME=/home/user-data/.gnupg/
++++ PGPKEY=
++++ MTA_STS_MODE=enforce
+++ '[' '!' -f /usr/bin/openssl ']'
+++ '[' '!' -f /home/user-data/ssl/ssl_private_key.pem ']'
+++ echo 'Creating initial SSL certificate and perfect forward secrecy Diffie-Hellman parameters...'
+++ apt_install openssl
+++ apt_get_quiet install openssl
+Creating initial SSL certificate and perfect forward secrecy Diffie-Hellman parameters...
+++ DEBIAN_FRONTEND=noninteractive
+++ hide_output apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install openssl
++++ mktemp
+++ OUTPUT=/tmp/tmp.YGtBayRRrc
+++ set +e
+++ apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install openssl
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.YGtBayRRrc
+++ mkdir -p /home/user-data/ssl
+++ '[' '!' -f /home/user-data/ssl/ssl_private_key.pem ']'
+++ umask 077
+++ hide_output openssl genrsa -out /home/user-data/ssl/ssl_private_key.pem 2048
++++ mktemp
+++ OUTPUT=/tmp/tmp.Z7xDYWl8Xz
+++ set +e
+++ openssl genrsa -out /home/user-data/ssl/ssl_private_key.pem 2048
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.Z7xDYWl8Xz
+++ '[' '!' -f /home/user-data/ssl/ssl_certificate.pem ']'
+++ CSR=/tmp/ssl_cert_sign_req-91.csr
+++ hide_output openssl req -new -key /home/user-data/ssl/ssl_private_key.pem -out /tmp/ssl_cert_sign_req-91.csr -sha256 -subj /CN=box.example.com
++++ mktemp
+++ OUTPUT=/tmp/tmp.tJbrASEuJd
+++ set +e
+++ openssl req -new -key /home/user-data/ssl/ssl_private_key.pem -out /tmp/ssl_cert_sign_req-91.csr -sha256 -subj /CN=box.example.com
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.tJbrASEuJd
++++ date --rfc-3339=date
++++ sed s/-//g
+++ CERT=/home/user-data/ssl/box.example.com-selfsigned-20261217.pem
+++ hide_output openssl x509 -req -days 365 -in /tmp/ssl_cert_sign_req-91.csr -signkey /home/user-data/ssl/ssl_private_key.pem -out /home/user-data/ssl/box.example.com-selfsigned-20261217.pem
++++ mktemp
+++ OUTPUT=/tmp/tmp.SAGpQYdERT
+++ set +e
+++ openssl x509 -req -days 365 -in /tmp/ssl_cert_sign_req-91.csr -signkey /home/user-data/ssl/ssl_private_key.pem -out /home/user-data/ssl/box.example.com-selfsigned-20261217.pem
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.SAGpQYdERT
+++ rm -f /tmp/ssl_cert_sign_req-91.csr
+++ ln -s /home/user-data/ssl/box.example.com-selfsigned-20261217.pem /home/user-data/ssl/ssl_certificate.pem
+++ '[' '!' -f /home/user-data/ssl/dh2048.pem ']'
+++ openssl dhparam -out /home/user-data/ssl/dh2048.pem 2048
+Generating DH parameters, 2048 bit long safe prime
+..............................................................................................................................................................................................................................................................................................................................+.......................+................................................................................................................................+.............................+......................................................................................................................................................................................................................................................+........................................+...................................................+......................................................................................+........................................+.................................................+.................................+.......................................................................................................+.................................................................................................................................................................................................................................................+..........................+..................................................................................................................................................................................................................................................................................................................................................................+.............................................................+.....+.............................................+..................................+.................................................................+....................+.................................................................................................................................................................................+...................................................................+....+..................+........................+.......................................................................................................+............................................................................................................................+..................+........................................+..............................+........+..............................................................................................................................................................................................................................................................................................................................................................................................................................................................+..................................+...........................+...............................................................+.........................................................................................................................................................................................+......................................+..................+.......................................................................................................+.....+..........................................................+....................................................+.................................................................................................................+..............................................................................+...........................................+........................+....................................................................................................................................................................................+.................................................................................................................+............................................................................................................................+..........................................................+......................................................................................................................................................................................................................................................................................................................................................................................................+...........................................................................................................+..........................................................................................................................................................+.......................................+...........................................+.......................................................................................................................................................................................................................................................................+...+....................+.......................+.........................+......................................................................................+..............................................................................................................................+......................................+...................................+..................................................................................................+................................................................................................................+.........................................................................................................+.....................................................................................................................................................+.....................+.............................................................................+.................................................................................................................+.................................................................................................................................................................................................................+...........................+........................................................................................................................+..........................................................+.+.................................................................................................................+.......................+...............................................................................................................................................................................................+..............................+............................................................................+.....................+...............................................................+........................................................+........................................................................+................................................................................................................................+.....+.......................................................................................................................................................................................................................................................................................................+................................................................................................................................................................+....................................................................................................................................................................................................................................+..+...+.........................................................................................................+..........................................................................................................................................................................................................................................................................................................+............................................................................................................................................................+............................................................................................................................................................................................................................................+..............+..........................................................................................................................................+..........................................................................................................+......................................+.................................................................................................................................................................+................................................................................................++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*++*
++ source setup/dns.sh
+++ source setup/functions.sh
++++ set -euo pipefail
++++ export OS_UNSUPPORTED=0
++++ OS_UNSUPPORTED=0
++++ export OS_DEBIAN_10=1
++++ OS_DEBIAN_10=1
++++ export OS_UBUNTU_2004=2
++++ OS_UBUNTU_2004=2
++++ export OS_DEBIAN_11=3
++++ OS_DEBIAN_11=3
++++ export OS_UBUNTU_2204=4
++++ OS_UBUNTU_2204=4
++++ export OS_UBUNTU_2604=5
++++ OS_UBUNTU_2604=5
+++ source /etc/mailinabox.conf
++++ STORAGE_USER=user-data
++++ STORAGE_ROOT=/home/user-data
++++ PRIMARY_HOSTNAME=box.example.com
++++ PUBLIC_IP=52.7.11.124
++++ PUBLIC_IPV6=
++++ PRIVATE_IP=172.17.0.2
++++ PRIVATE_IPV6=
++++ GNUPGHOME=/home/user-data/.gnupg/
++++ PGPKEY=
++++ MTA_STS_MODE=enforce
+++ mkdir -p /var/run/nsd
+++ mkdir -p /etc/nsd
+++ mkdir -p /etc/nsd/zones
+++ touch /etc/nsd/zones.conf
+++ touch /etc/nsd/nsd.conf
+++ cat
+++ for ip in $PRIVATE_IP $PRIVATE_IPV6
+++ echo '  ip-address: 172.17.0.2'
+++ echo 'include: /etc/nsd/nsd.conf.d/*.conf'
+++ rm -f /etc/nsd/zones.conf
+++ cat
+++ echo 'Installing nsd (DNS server)...'
+++ apt_install nsd ldnsutils openssh-client
+++ apt_get_quiet install nsd ldnsutils openssh-client
+++ DEBIAN_FRONTEND=noninteractive
+Installing nsd (DNS server)...
+++ hide_output apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install nsd ldnsutils openssh-client
++++ mktemp
+++ OUTPUT=/tmp/tmp.VHihBx5D9X
+++ set +e
+++ apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install nsd ldnsutils openssh-client
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.VHihBx5D9X
+++ mkdir -p /home/user-data/dns/dnssec
+++ FIRST=1
+++ for algo in RSASHA256 ECDSAP256SHA256
+++ '[' '!' -f /home/user-data/dns/dnssec/RSASHA256.conf ']'
+++ '[' 1 == 1 ']'
+++ echo 'Generating DNSSEC signing keys...'
+++ FIRST=0
+Generating DNSSEC signing keys...
++++ umask 077
++++ cd /home/user-data/dns/dnssec
++++ ldns-keygen -r /dev/urandom -a RSASHA256 -k _domain_
+++ KSK=K_domain_.+008+39346
++++ umask 077
++++ cd /home/user-data/dns/dnssec
++++ ldns-keygen -r /dev/urandom -a RSASHA256 _domain_
+++ ZSK=K_domain_.+008+51211
+++ cat
+++ for algo in RSASHA256 ECDSAP256SHA256
+++ '[' '!' -f /home/user-data/dns/dnssec/ECDSAP256SHA256.conf ']'
+++ '[' 0 == 1 ']'
++++ umask 077
++++ cd /home/user-data/dns/dnssec
++++ ldns-keygen -r /dev/urandom -a ECDSAP256SHA256 -k _domain_
+++ KSK=K_domain_.+013+04643
++++ umask 077
++++ cd /home/user-data/dns/dnssec
++++ ldns-keygen -r /dev/urandom -a ECDSAP256SHA256 _domain_
+++ ZSK=K_domain_.+013+23349
+++ cat
+++ cat
++++ pwd
+++ chmod +x /etc/cron.daily/mailinabox-dnssec
+++ ufw_allow domain
+++ '[' -z 1 ']'
++ source setup/pgp.sh
+++ source setup/functions.sh
++++ set -euo pipefail
++++ export OS_UNSUPPORTED=0
++++ OS_UNSUPPORTED=0
++++ export OS_DEBIAN_10=1
++++ OS_DEBIAN_10=1
++++ export OS_UBUNTU_2004=2
++++ OS_UBUNTU_2004=2
++++ export OS_DEBIAN_11=3
++++ OS_DEBIAN_11=3
++++ export OS_UBUNTU_2204=4
++++ OS_UBUNTU_2204=4
++++ export OS_UBUNTU_2604=5
++++ OS_UBUNTU_2604=5
+++ source /etc/mailinabox.conf
++++ STORAGE_USER=user-data
++++ STORAGE_ROOT=/home/user-data
++++ PRIMARY_HOSTNAME=box.example.com
++++ PUBLIC_IP=52.7.11.124
++++ PUBLIC_IPV6=
++++ PRIVATE_IP=172.17.0.2
++++ PRIVATE_IPV6=
++++ GNUPGHOME=/home/user-data/.gnupg/
++++ PGPKEY=
++++ MTA_STS_MODE=enforce
+++ export GNUPGHOME
+++ apt_install gnupg
+++ apt_get_quiet install gnupg
+++ DEBIAN_FRONTEND=noninteractive
+++ hide_output apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install gnupg
++++ mktemp
+++ OUTPUT=/tmp/tmp.Yv56CNKl61
+++ set +e
+++ apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install gnupg
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.Yv56CNKl61
++++ gpg --list-secret-keys
++++ grep rn
+++ '[' -z '' -o '' = '' ']'
+++ echo 'No keypair found. Generating daemon'\''s PGP keypair...'
+++ gpg_keygen
+++ gpg --generate-key --batch
+No keypair found. Generating daemon's PGP keypair...
+++ '[' 0 -ne 0 ']'
++++ cat /tmp/gpg_keygen_log
++++ tr -d '\n'
++++ sed -r 's/.*([0-9A-F]{40}).*/\1/g'
+++ FPR=D908BEBA81E9D6E2CFFE97683E32495B1C3255F3
+++ echo 'Generated key with fingerprint D908BEBA81E9D6E2CFFE97683E32495B1C3255F3'
+Generated key with fingerprint D908BEBA81E9D6E2CFFE97683E32495B1C3255F3
+++ chown -R root:root /home/user-data/.gnupg/
++++ cat /etc/mailinabox.conf
++++ grep -v PGPKEY
+++ echo $'STORAGE_USER=user-data\nSTORAGE_ROOT=/home/user-data\nPRIMARY_HOSTNAME=box.example.com\nPUBLIC_IP=52.7.11.124\nPUBLIC_IPV6=\nPRIVATE_IP=172.17.0.2\nPRIVATE_IPV6=\nGNUPGHOME=/home/user-data/.gnupg/\nMTA_STS_MODE=enforce'
+Installing Postfix (SMTP server)...
+++ echo PGPKEY=D908BEBA81E9D6E2CFFE97683E32495B1C3255F3
++ source setup/mail-postfix.sh
+++ source setup/functions.sh
++++ set -euo pipefail
++++ export OS_UNSUPPORTED=0
++++ OS_UNSUPPORTED=0
++++ export OS_DEBIAN_10=1
++++ OS_DEBIAN_10=1
++++ export OS_UBUNTU_2004=2
++++ OS_UBUNTU_2004=2
++++ export OS_DEBIAN_11=3
++++ OS_DEBIAN_11=3
++++ export OS_UBUNTU_2204=4
++++ OS_UBUNTU_2204=4
++++ export OS_UBUNTU_2604=5
++++ OS_UBUNTU_2604=5
+++ source /etc/mailinabox.conf
++++ STORAGE_USER=user-data
++++ STORAGE_ROOT=/home/user-data
++++ PRIMARY_HOSTNAME=box.example.com
++++ PUBLIC_IP=52.7.11.124
++++ PUBLIC_IPV6=
++++ PRIVATE_IP=172.17.0.2
++++ PRIVATE_IPV6=
++++ GNUPGHOME=/home/user-data/.gnupg/
++++ MTA_STS_MODE=enforce
++++ PGPKEY=D908BEBA81E9D6E2CFFE97683E32495B1C3255F3
+++ echo 'Installing Postfix (SMTP server)...'
+++ apt_install postfix postfix-sqlite postfix-pcre postgrey ca-certificates libsasl2-modules
+++ apt_get_quiet install postfix postfix-sqlite postfix-pcre postgrey ca-certificates libsasl2-modules
+++ DEBIAN_FRONTEND=noninteractive
+++ hide_output apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install postfix postfix-sqlite postfix-pcre postgrey ca-certificates libsasl2-modules
++++ mktemp
+++ OUTPUT=/tmp/tmp.WRgJfpuXfn
+++ set +e
+++ apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install postfix postfix-sqlite postfix-pcre postgrey ca-certificates libsasl2-modules
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.WRgJfpuXfn
+++ management/editconf.py /etc/postfix/main.cf inet_interfaces=all smtp_bind_address=172.17.0.2 smtp_bind_address6= myhostname=box.example.com 'smtpd_banner=$myhostname ESMTP Power Mail-in-a-Box (Postfix)' mydestination=localhost
+++ management/editconf.py /etc/postfix/main.cf delay_warning_time=3h maximal_queue_lifetime=2d bounce_queue_lifetime=1d
+++ management/editconf.py /etc/postfix/master.cf -s -w $'smtps=inet n       -       -       -       -       smtpd\n\t  -o smtpd_tls_wrappermode=yes\n\t  -o smtpd_sasl_auth_enable=yes\n\t  -o syslog_name=postfix/submission\n\t  -o smtpd_milters=inet:127.0.0.1:8891\n\t  -o cleanup_service_name=authclean' $'submission=inet n       -       -       -       -       smtpd\n\t  -o smtpd_sasl_auth_enable=yes\n\t  -o syslog_name=postfix/submission\n\t  -o smtpd_milters=inet:127.0.0.1:8891\n\t  -o smtpd_tls_security_level=encrypt\n\t  -o cleanup_service_name=authclean' $'authclean=unix  n       -       -       -       0       cleanup\n\t  -o header_checks=pcre:/etc/postfix/outgoing_mail_header_filters\n\t  -o nested_header_checks='
+++ cp conf/postfix_outgoing_mail_header_filters /etc/postfix/outgoing_mail_header_filters
+++ sed -i s/PRIMARY_HOSTNAME/box.example.com/ /etc/postfix/outgoing_mail_header_filters
+++ sed -i s/PUBLIC_IP/52.7.11.124/ /etc/postfix/outgoing_mail_header_filters
+++ management/editconf.py /etc/postfix/main.cf smtpd_tls_security_level=may smtpd_tls_auth_only=yes smtpd_tls_cert_file=/home/user-data/ssl/ssl_certificate.pem smtpd_tls_key_file=/home/user-data/ssl/ssl_private_key.pem 'smtpd_tls_protocols=!SSLv2,!SSLv3' smtpd_tls_ciphers=medium tls_medium_cipherlist=ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384:DHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA256:ECDHE-ECDSA-AES128-SHA:ECDHE-RSA-AES128-SHA:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA384:ECDHE-ECDSA-AES256-SHA:ECDHE-RSA-AES256-SHA:DHE-RSA-AES128-SHA256:DHE-RSA-AES256-SHA256:AES128-GCM-SHA256:AES256-GCM-SHA384:AES128-SHA256:AES256-SHA256:AES128-SHA:AES256-SHA:DES-CBC3-SHA smtpd_tls_exclude_ciphers=aNULL,DES,3DES,MD5,DES+MD5,RC4 tls_preempt_cipherlist=yes smtpd_tls_received_header=yes
+++ management/editconf.py /etc/postfix/main.cf 'smtpd_tls_mandatory_protocols=!SSLv2,!SSLv3,!TLSv1,!TLSv1.1' smtpd_tls_mandatory_ciphers=high tls_high_cipherlist=ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384 smtpd_tls_mandatory_exclude_ciphers=aNULL,DES,3DES,MD5,DES+MD5,RC4
+++ management/editconf.py /etc/postfix/main.cf smtpd_relay_restrictions=permit_sasl_authenticated,permit_mynetworks,reject_unauth_destination
+++ management/editconf.py /etc/postfix/main.cf 'smtp_tls_protocols=!SSLv2,!SSLv3' smtp_tls_ciphers=medium smtp_tls_exclude_ciphers=aNULL,RC4 smtp_tls_security_level=dane smtp_dns_support_level=dnssec 'smtp_tls_mandatory_protocols=!SSLv2,!SSLv3,!TLSv1,!TLSv1.1' smtp_tls_mandatory_ciphers=high smtp_tls_CAfile=/etc/ssl/certs/ca-certificates.crt smtp_tls_loglevel=2
+++ management/editconf.py /etc/postfix/main.cf 'virtual_transport=lmtp:[127.0.0.1]:10025'
+++ management/editconf.py /etc/postfix/main.cf -e lmtp_destination_recipient_limit=
+++ management/editconf.py /etc/postfix/main.cf 'smtpd_sender_restrictions=reject_non_fqdn_sender,reject_unknown_sender_domain,reject_authenticated_sender_login_mismatch,reject_rhsbl_sender dbl.spamhaus.org' 'smtpd_recipient_restrictions=check_recipient_access sqlite:/etc/postfix/noreply-addresses.cf,permit_sasl_authenticated,permit_mynetworks,reject_rbl_client zen.spamhaus.org,reject_unlisted_recipient,check_policy_service inet:127.0.0.1:10023,check_policy_service inet:127.0.0.1:12340'
+++ management/editconf.py /etc/default/postgrey 'POSTGREY_OPTS="--inet=127.0.0.1:10023 --delay=180 --dbdir=/home/user-data/mail/postgrey/db"'
+++ '[' '!' -d /home/user-data/mail/postgrey/db ']'
+++ service postgrey stop
+++ mkdir -p /home/user-data/mail/postgrey/db
+++ mv '/var/lib/postgrey/*' /home/user-data/mail/postgrey/db/
+mv: cannot stat '/var/lib/postgrey/*': No such file or directory
+++ true
+++ chown -R postgrey:postgrey /home/user-data/mail/postgrey/
+++ chmod 700 /home/user-data/mail/postgrey/ /home/user-data/mail/postgrey/db
+++ cat
+++ chmod +x /etc/cron.daily/mailinabox-postgrey-whitelist
+++ /etc/cron.daily/mailinabox-postgrey-whitelist
+++ management/editconf.py /etc/postfix/main.cf message_size_limit=134217728
+++ management/editconf.py /etc/postfix/main.cf smtp_sasl_auth_enable=yes smtp_sasl_password_maps=hash:/etc/postfix/sasl_passwd smtp_sasl_security_options=noanonymous smtp_sasl_tls_security_options=noanonymous smtp_tls_security_level=encrypt header_size_limit=4096000
+++ touch /etc/postfix/sasl_passwd
+++ chmod 600 /etc/postfix/sasl_passwd
+++ postmap /etc/postfix/sasl_passwd
+++ ufw_allow smtp
+++ '[' -z 1 ']'
+++ ufw_allow smtps
+++ '[' -z 1 ']'
+++ ufw_allow submission
+++ '[' -z 1 ']'
+++ mkdir -p /etc/systemd/system/postfix.service.d
+++ cat
+++ systemctl daemon-reload
+++ restart_service postfix
+++ hide_output service postfix restart
++++ mktemp
+++ OUTPUT=/tmp/tmp.pIDZbYTosT
+++ set +e
+++ service postfix restart
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.pIDZbYTosT
+++ restart_service postgrey
+++ hide_output service postgrey restart
++++ mktemp
+++ OUTPUT=/tmp/tmp.0SeJuDdRDx
+++ set +e
+++ service postgrey restart
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.0SeJuDdRDx
++ source setup/mail-dovecot.sh
+++ source setup/functions.sh
++++ set -euo pipefail
++++ export OS_UNSUPPORTED=0
++++ OS_UNSUPPORTED=0
++++ export OS_DEBIAN_10=1
++++ OS_DEBIAN_10=1
++++ export OS_UBUNTU_2004=2
++++ OS_UBUNTU_2004=2
++++ export OS_DEBIAN_11=3
++++ OS_DEBIAN_11=3
++++ export OS_UBUNTU_2204=4
++++ OS_UBUNTU_2204=4
++++ export OS_UBUNTU_2604=5
++++ OS_UBUNTU_2604=5
+++ source /etc/mailinabox.conf
++++ STORAGE_USER=user-data
++++ STORAGE_ROOT=/home/user-data
++++ PRIMARY_HOSTNAME=box.example.com
++++ PUBLIC_IP=52.7.11.124
++++ PUBLIC_IPV6=
++++ PRIVATE_IP=172.17.0.2
++++ PRIVATE_IPV6=
++++ GNUPGHOME=/home/user-data/.gnupg/
++++ MTA_STS_MODE=enforce
++++ PGPKEY=D908BEBA81E9D6E2CFFE97683E32495B1C3255F3
+++ echo 'Installing Dovecot (IMAP server)...'
+Installing Dovecot (IMAP server)...
+++ apt_install dovecot-core dovecot-imapd dovecot-pop3d dovecot-lmtpd dovecot-sqlite sqlite3 dovecot-sieve dovecot-managesieved
+++ apt_get_quiet install dovecot-core dovecot-imapd dovecot-pop3d dovecot-lmtpd dovecot-sqlite sqlite3 dovecot-sieve dovecot-managesieved
+++ DEBIAN_FRONTEND=noninteractive
+++ hide_output apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install dovecot-core dovecot-imapd dovecot-pop3d dovecot-lmtpd dovecot-sqlite sqlite3 dovecot-sieve dovecot-managesieved
++++ mktemp
+++ OUTPUT=/tmp/tmp.m4fUQkNCK6
+++ set +e
+++ apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install dovecot-core dovecot-imapd dovecot-pop3d dovecot-lmtpd dovecot-sqlite sqlite3 dovecot-sieve dovecot-managesieved
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.m4fUQkNCK6
++++ bc
+++++ nproc
++++ echo '4 * 250'
++++ bc
+++++ free -tm
+++++ tail -1
+++++ awk '{print $2}'
++++ echo '18772 / 3'
+++ management/editconf.py /etc/dovecot/conf.d/10-master.conf default_process_limit=1000 default_vsz_limit=6257M
+++ management/editconf.py /etc/dovecot/conf.d/10-logging.conf log_path=/var/log/mail.log
+++ mkdir -p /etc/sysctl.d
+++ cat
+++ sysctl -q -p /etc/sysctl.d/99-mailinabox.conf
+++ management/editconf.py /etc/dovecot/conf.d/10-mail.conf mail_driver=maildir 'mail_home=/home/user-data/mail/mailboxes/%{user|domain}/%{user|username}' 'mail_path=/home/user-data/mail/mailboxes/%{user|domain}/%{user|username}' 'mail_inbox_path=/home/user-data/mail/mailboxes/%{user|domain}/%{user|username}' mail_privileged_group=mail first_valid_uid=0
+++ cp conf/dovecot/conf.d/15-plugins.conf /etc/dovecot/conf.d/
+++ cp conf/dovecot/conf.d/15-mailboxes.conf /etc/dovecot/conf.d/
+++ cp conf/dovecot/conf.d/20-imap.conf /etc/dovecot/conf.d/
+++ cp conf/dovecot/conf.d/90-quota.conf /etc/dovecot/conf.d/
+++ management/editconf.py /etc/dovecot/conf.d/10-auth.conf auth_allow_cleartext=no 'auth_mechanisms=plain login'
+++ management/editconf.py /etc/dovecot/conf.d/10-ssl.conf ssl=required ssl_server_cert_file=/home/user-data/ssl/ssl_certificate.pem ssl_server_key_file=/home/user-data/ssl/ssl_private_key.pem ssl_min_protocol=TLSv1.2 ssl_cipher_list=ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384 ssl_server_dh_file=/home/user-data/ssl/dh2048.pem
+++ sed -i 's/#port = 143/port = 0/' /etc/dovecot/conf.d/10-master.conf
+++ sed -i 's/#port = 110/port = 0/' /etc/dovecot/conf.d/10-master.conf
+++ management/editconf.py /etc/dovecot/conf.d/20-imap.conf 'imap_idle_notify_interval=4 mins'
+++ management/editconf.py /etc/dovecot/conf.d/20-pop3.conf 'pop3_uidl_format=%{uidvalidity | hex(8)}%{uid | hex(8)}'
+++ cat
+++ management/editconf.py /etc/dovecot/conf.d/15-lda.conf postmaster_address=postmaster@box.example.com
+++ cat
+++ cat
+++ cp conf/sieve-spam.txt /etc/dovecot/sieve-spam.sieve
+++ sievec /etc/dovecot/sieve-spam.sieve
+doveconf: Warning: service auth { client_limit=1000 } is lower than required under max. load (5000). Counted for protocol services with restart_request_count != 1: service imap-login { process_limit=1000 } + service imap-urlauth-login { process_limit=1000 } + service lmtp { process_limit=1000 } + service managesieve-login { process_limit=1000 } + service pop3-login { process_limit=1000 }
+doveconf: Warning: service anvil { client_limit=1000 } is lower than required under max. load (4003). Counted with: service auth { process_limit=1 } + service imap-login { process_limit=1000 } + service imap-urlauth-login { process_limit=1000 } + service managesieve-login { process_limit=1000 } + service pop3-login { process_limit=1000 }
+++ chown -R mail:dovecot /etc/dovecot
+++ chmod -R o-rwx /etc/dovecot
+++ mkdir -p /home/user-data/mail/mailboxes
+++ chown -R mail:mail /home/user-data/mail/mailboxes
+++ mkdir -p /home/user-data/mail/sieve
+++ mkdir -p /home/user-data/mail/sieve/global_before
+++ mkdir -p /home/user-data/mail/sieve/global_after
+++ chown -R mail:mail /home/user-data/mail/sieve
+++ ufw_allow imaps
+++ '[' -z 1 ']'
+++ ufw_allow pop3s
+++ '[' -z 1 ']'
+++ ufw_allow sieve
+++ '[' -z 1 ']'
+++ restart_service dovecot
+++ hide_output service dovecot restart
++++ mktemp
+++ OUTPUT=/tmp/tmp.eb7pisXGmB
+++ set +e
+++ service dovecot restart
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.eb7pisXGmB
++ source setup/mail-users.sh
+++ source setup/functions.sh
++++ set -euo pipefail
++++ export OS_UNSUPPORTED=0
++++ OS_UNSUPPORTED=0
++++ export OS_DEBIAN_10=1
++++ OS_DEBIAN_10=1
++++ export OS_UBUNTU_2004=2
++++ OS_UBUNTU_2004=2
++++ export OS_DEBIAN_11=3
++++ OS_DEBIAN_11=3
++++ export OS_UBUNTU_2204=4
++++ OS_UBUNTU_2204=4
++++ export OS_UBUNTU_2604=5
++++ OS_UBUNTU_2604=5
+++ source /etc/mailinabox.conf
++++ STORAGE_USER=user-data
++++ STORAGE_ROOT=/home/user-data
++++ PRIMARY_HOSTNAME=box.example.com
++++ PUBLIC_IP=52.7.11.124
++++ PUBLIC_IPV6=
++++ PRIVATE_IP=172.17.0.2
++++ PRIVATE_IPV6=
++++ GNUPGHOME=/home/user-data/.gnupg/
++++ MTA_STS_MODE=enforce
++++ PGPKEY=D908BEBA81E9D6E2CFFE97683E32495B1C3255F3
+++ db_path=/home/user-data/mail/users.sqlite
+++ '[' '!' -f /home/user-data/mail/users.sqlite ']'
+++ echo Creating new user database: /home/user-data/mail/users.sqlite
+Creating new user database: /home/user-data/mail/users.sqlite
+++ echo 'CREATE TABLE users (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE, password TEXT NOT NULL, extra, privileges TEXT NOT NULL DEFAULT '\'''\'', quota TEXT NOT NULL DEFAULT '\''0'\'');'
+++ sqlite3 /home/user-data/mail/users.sqlite
+++ echo 'CREATE TABLE aliases (id INTEGER PRIMARY KEY AUTOINCREMENT, source TEXT NOT NULL UNIQUE, destination TEXT NOT NULL, permitted_senders TEXT);'
+++ sqlite3 /home/user-data/mail/users.sqlite
+++ echo 'CREATE TABLE noreply (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE);'
+++ sqlite3 /home/user-data/mail/users.sqlite
+++ echo 'CREATE TABLE mfa (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, type TEXT NOT NULL, secret TEXT NOT NULL, mru_token TEXT, label TEXT, FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE);'
+++ sqlite3 /home/user-data/mail/users.sqlite
+++ echo 'CREATE TABLE auto_aliases (id INTEGER PRIMARY KEY AUTOINCREMENT, source TEXT NOT NULL UNIQUE, destination TEXT NOT NULL, permitted_senders TEXT);'
+++ sqlite3 /home/user-data/mail/users.sqlite
+++ echo 'PRAGMA journal_mode=delete;'
+++ sqlite3 /home/user-data/mail/users.sqlite
+++ sed -i 's/#*\(\!include auth-system.conf.ext\)/#\1/' /etc/dovecot/conf.d/10-auth.conf
+++ sed -i 's/#\(\!include auth-sql.conf.ext\)/\1/' /etc/dovecot/conf.d/10-auth.conf
+++ cat
+++ chmod 0600 /etc/dovecot/conf.d/auth-sql.conf.ext
+++ cat
+++ management/editconf.py /etc/postfix/main.cf smtpd_sasl_type=dovecot smtpd_sasl_path=private/auth smtpd_sasl_auth_enable=no
+++ management/editconf.py /etc/postfix/main.cf smtpd_sender_login_maps=sqlite:/etc/postfix/sender-login-maps.cf
+++ cat
+++ management/editconf.py /etc/postfix/main.cf smtputf8_enable=no virtual_mailbox_domains=sqlite:/etc/postfix/virtual-mailbox-domains.cf virtual_mailbox_maps=sqlite:/etc/postfix/virtual-mailbox-maps.cf virtual_alias_maps=sqlite:/etc/postfix/virtual-alias-maps.cf 'local_recipient_maps=$virtual_mailbox_maps'
+++ cat
+++ cat
+++ cat
+++ cat
+++ restart_service postfix
+++ hide_output service postfix restart
++++ mktemp
+++ OUTPUT=/tmp/tmp.isApUgsoGf
+++ set +e
+++ service postfix restart
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.isApUgsoGf
+++ restart_service dovecot
+++ hide_output service dovecot restart
++++ mktemp
+++ OUTPUT=/tmp/tmp.cazTtocegC
+++ set +e
+++ service dovecot restart
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.cazTtocegC
+++ doveadm quota recalc -A
++ source setup/dkim.sh
+++ source setup/functions.sh
++++ set -euo pipefail
++++ export OS_UNSUPPORTED=0
++++ OS_UNSUPPORTED=0
++++ export OS_DEBIAN_10=1
++++ OS_DEBIAN_10=1
++++ export OS_UBUNTU_2004=2
++++ OS_UBUNTU_2004=2
++++ export OS_DEBIAN_11=3
++++ OS_DEBIAN_11=3
++++ export OS_UBUNTU_2204=4
++++ OS_UBUNTU_2204=4
++++ export OS_UBUNTU_2604=5
++++ OS_UBUNTU_2604=5
+++ source /etc/mailinabox.conf
++++ STORAGE_USER=user-data
++++ STORAGE_ROOT=/home/user-data
++++ PRIMARY_HOSTNAME=box.example.com
++++ PUBLIC_IP=52.7.11.124
++++ PUBLIC_IPV6=
++++ PRIVATE_IP=172.17.0.2
++++ PRIVATE_IPV6=
++++ GNUPGHOME=/home/user-data/.gnupg/
++++ MTA_STS_MODE=enforce
++++ PGPKEY=D908BEBA81E9D6E2CFFE97683E32495B1C3255F3
+++ echo Installing OpenDKIM/OpenDMARC...
+Installing OpenDKIM/OpenDMARC...
+++ apt_install opendkim opendkim-tools opendmarc
+++ apt_get_quiet install opendkim opendkim-tools opendmarc
+++ DEBIAN_FRONTEND=noninteractive
+++ hide_output apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install opendkim opendkim-tools opendmarc
++++ mktemp
+++ OUTPUT=/tmp/tmp.3GhfeG2kNt
+++ set +e
+++ apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install opendkim opendkim-tools opendmarc
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.3GhfeG2kNt
+++ mkdir -p /etc/opendkim
+++ mkdir -p /home/user-data/mail/dkim
+++ echo 127.0.0.1
+++ touch /etc/opendkim/KeyTable
+++ touch /etc/opendkim/SigningTable
+++ grep -q ExternalIgnoreList /etc/opendkim.conf
+++ cat
+++ '[' '!' -f /home/user-data/mail/dkim/mail.private ']'
+++ opendkim-genkey -b 2048 -r -s mail -D /home/user-data/mail/dkim
+++ chown -R opendkim:opendkim /home/user-data/mail/dkim
+++ chmod go-rwx /home/user-data/mail/dkim
+++ management/editconf.py /etc/opendmarc.conf -s Syslog=true 'Socket=inet:8893@[127.0.0.1]' FailureReports=true
+++ management/editconf.py /etc/opendmarc.conf -s SPFIgnoreResults=true
+++ management/editconf.py /etc/opendmarc.conf -s SPFSelfValidate=true
+++ management/editconf.py /etc/opendmarc.conf -s FailureReportsOnNone=true
+++ management/editconf.py /etc/opendkim.conf -s AlwaysAddARHeader=true
+++ management/editconf.py /etc/postfix/main.cf 'smtpd_milters=inet:127.0.0.1:8891 inet:127.0.0.1:8893' 'non_smtpd_milters=$smtpd_milters' milter_default_action=accept
+++ hide_output systemctl enable opendmarc
++++ mktemp
+++ OUTPUT=/tmp/tmp.6nZxf999iL
+++ set +e
+++ systemctl enable opendmarc
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.6nZxf999iL
+++ restart_service opendkim
+++ hide_output service opendkim restart
++++ mktemp
+++ OUTPUT=/tmp/tmp.2Ebl5JA3f9
+++ set +e
+++ service opendkim restart
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.2Ebl5JA3f9
+++ restart_service opendmarc
+++ hide_output service opendmarc restart
++++ mktemp
+++ OUTPUT=/tmp/tmp.bpG01LMjK7
+++ set +e
+++ service opendmarc restart
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.bpG01LMjK7
+++ restart_service postfix
+++ hide_output service postfix restart
++++ mktemp
+++ OUTPUT=/tmp/tmp.taGo851Grv
+++ set +e
+++ service postfix restart
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.taGo851Grv
++ source setup/spamassassin.sh
+++ source /etc/mailinabox.conf
++++ STORAGE_USER=user-data
++++ STORAGE_ROOT=/home/user-data
++++ PRIMARY_HOSTNAME=box.example.com
++++ PUBLIC_IP=52.7.11.124
++++ PUBLIC_IPV6=
++++ PRIVATE_IP=172.17.0.2
++++ PRIVATE_IPV6=
++++ GNUPGHOME=/home/user-data/.gnupg/
++++ MTA_STS_MODE=enforce
++++ PGPKEY=D908BEBA81E9D6E2CFFE97683E32495B1C3255F3
+++ source setup/functions.sh
++++ set -euo pipefail
++++ export OS_UNSUPPORTED=0
++++ OS_UNSUPPORTED=0
++++ export OS_DEBIAN_10=1
++++ OS_DEBIAN_10=1
++++ export OS_UBUNTU_2004=2
++++ OS_UBUNTU_2004=2
++++ export OS_DEBIAN_11=3
++++ OS_DEBIAN_11=3
++++ export OS_UBUNTU_2204=4
++++ OS_UBUNTU_2204=4
++++ export OS_UBUNTU_2604=5
++++ OS_UBUNTU_2604=5
+++ echo 'Installing SpamAssassin...'
+Installing SpamAssassin...
+++ apt_install spampd razor pyzor libmail-dkim-perl
+++ apt_get_quiet install spampd razor pyzor libmail-dkim-perl
+++ DEBIAN_FRONTEND=noninteractive
+++ hide_output apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install spampd razor pyzor libmail-dkim-perl
++++ mktemp
+++ OUTPUT=/tmp/tmp.UkcyWXWJkK
+++ set +e
+++ apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install spampd razor pyzor libmail-dkim-perl
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.UkcyWXWJkK
+++ '[' -f /etc/default/spamassassin ']'
+++ systemctl enable --now spamassassin-maintenance.timer
+++ rm -rf /root/.pyzor
+++ management/editconf.py /etc/spamassassin/local.cf -s 'pyzor_options=--homedir /etc/spamassassin/pyzor'
+++ mkdir -p /etc/spamassassin/pyzor
+++ echo public.pyzor.org:24441
+++ '[' -f /etc/spampd.cfg ']'
+++ sed -i 's/^local-only.*/local-only = 0/' /etc/spampd.cfg
+++ sed -i 's/^relayport.*/relayport = 10026/' /etc/spampd.cfg
+++ grep -q '^maxsize' /etc/spampd.cfg
+++ echo 'maxsize = 2000'
+++ management/editconf.py /etc/spamassassin/local.cf -s report_safe=0 'add_header all Report=_REPORT_' 'add_header all Score=_SCORE_'
+++ escapedprimaryhostname='box\.example\.com'
+++ cat
+++ management/editconf.py /etc/spamassassin/local.cf -s bayes_path=/home/user-data/mail/spamassassin/bayes bayes_file_mode=0666
+++ mkdir -p /home/user-data/mail/spamassassin
+++ chown -R spampd:spampd /home/user-data/mail/spamassassin
+++ rm -f /etc/dovecot/conf.d/99-local-spampd.conf /usr/bin/sa-learn-pipe.sh /usr/local/bin/sa-learn-pipe.sh
+++ sudo -u spampd /usr/bin/sa-learn --sync
+++ chmod -R 660 /home/user-data/mail/spamassassin
+++ chmod 770 /home/user-data/mail/spamassassin
+++ restart_service spampd
+++ hide_output service spampd restart
++++ mktemp
+++ OUTPUT=/tmp/tmp.mckVhSyiPO
+++ set +e
+++ service spampd restart
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.mckVhSyiPO
+++ restart_service dovecot
+++ hide_output service dovecot restart
++++ mktemp
+++ OUTPUT=/tmp/tmp.2QxH7RzM6G
+++ set +e
+++ service dovecot restart
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.2QxH7RzM6G
++ source setup/web.sh
+++ source setup/functions.sh
++++ set -euo pipefail
++++ export OS_UNSUPPORTED=0
++++ OS_UNSUPPORTED=0
++++ export OS_DEBIAN_10=1
++++ OS_DEBIAN_10=1
++++ export OS_UBUNTU_2004=2
++++ OS_UBUNTU_2004=2
++++ export OS_DEBIAN_11=3
++++ OS_DEBIAN_11=3
++++ export OS_UBUNTU_2204=4
++++ OS_UBUNTU_2204=4
++++ export OS_UBUNTU_2604=5
++++ OS_UBUNTU_2604=5
+++ source /etc/mailinabox.conf
++++ STORAGE_USER=user-data
++++ STORAGE_ROOT=/home/user-data
++++ PRIMARY_HOSTNAME=box.example.com
++++ PUBLIC_IP=52.7.11.124
++++ PUBLIC_IPV6=
++++ PRIVATE_IP=172.17.0.2
++++ PRIVATE_IPV6=
++++ GNUPGHOME=/home/user-data/.gnupg/
++++ MTA_STS_MODE=enforce
++++ PGPKEY=D908BEBA81E9D6E2CFFE97683E32495B1C3255F3
+++ '[' -f /usr/sbin/apache2 ']'
+++ echo 'Installing Nginx (web server)...'
+++ apt_install nginx php-cli php-fpm idn2
+++ apt_get_quiet install nginx php-cli php-fpm idn2
+++ DEBIAN_FRONTEND=noninteractive
+++ hide_output apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install nginx php-cli php-fpm idn2
++++ mktemp
+Installing Nginx (web server)...
+++ OUTPUT=/tmp/tmp.f7E74YqnCW
+++ set +e
+++ apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install nginx php-cli php-fpm idn2
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.f7E74YqnCW
+++ rm -f /etc/nginx/sites-enabled/default
+++ rm -f /etc/nginx/nginx-ssl.conf
+++ sed s#STORAGE_ROOT#/home/user-data# conf/nginx-ssl.conf
+++ management/editconf.py /etc/nginx/nginx.conf -s 'server_names_hash_bucket_size=128;' 'ssl_protocols=TLSv1.2 TLSv1.3;'
++++ php_version
++++ php --version
++++ head -n 1
++++ cut -d ' ' -f 2
++++ cut -d . -f 1,2
+++ management/editconf.py /etc/php/8.5/fpm/php.ini -c ';' expose_php=Off
++++ php_version
++++ php --version
++++ head -n 1
++++ cut -d ' ' -f 2
++++ cut -d . -f 1,2
+++ management/editconf.py /etc/php/8.5/fpm/php.ini -c ';' default_charset=UTF-8
++++ php_version
++++ php --version
++++ head -n 1
++++ cut -d . -f 1,2
++++ cut -d ' ' -f 2
+++ management/editconf.py /etc/php/8.5/fpm/pool.d/www.conf -c ';' 'env[PATH]=/usr/local/bin:/usr/bin:/bin'
++++ head -n 1 /proc/meminfo
++++ awk '{print $2}'
+++ TOTAL_PHYSICAL_MEM=16077528
+++ '[' 16077528 -lt 1000000 ']'
+++ '[' 16077528 -lt 2000000 ']'
+++ '[' 16077528 -lt 3000000 ']'
++++ php_version
++++ php --version
++++ head -n 1
++++ cut -d ' ' -f 2
++++ cut -d . -f 1,2
+++ management/editconf.py /etc/php/8.5/fpm/pool.d/www.conf -c ';' pm=dynamic pm.max_children=120 pm.start_servers=12 pm.min_spare_servers=6 pm.max_spare_servers=18
++++ php_version
++++ php --version
++++ head -n 1
++++ cut -d ' ' -f 2
++++ cut -d . -f 1,2
++++ php_version
++++ php --version
++++ head -n 1
++++ cut -d ' ' -f 2
++++ cut -d . -f 1,2
+++ cp /etc/php/8.5/fpm/pool.d/www.conf /etc/php/8.5/fpm/pool.d/miab.conf
++++ php_version
++++ php --version
++++ head -n 1
++++ cut -d . -f 1,2
++++ cut -d ' ' -f 2
+++ management/editconf.py /etc/php/8.5/fpm/pool.d/miab.conf -c ';' listen=/run/php/php-default.sock
++++ php_version
++++ php --version
++++ head -n 1
++++ cut -d ' ' -f 2
++++ cut -d . -f 1,2
+++ sed -i 's/\[www\]/[miab]/' /etc/php/8.5/fpm/pool.d/miab.conf
+++ mkdir -p /var/lib/mailinabox
+++ chmod a+rx /var/lib/mailinabox
+++ cat conf/ios-profile.xml
+++ sed s/PRIMARY_HOSTNAME/box.example.com/
++++ cat /proc/sys/kernel/random/uuid
++++ cat /proc/sys/kernel/random/uuid
++++ cat /proc/sys/kernel/random/uuid
++++ cat /proc/sys/kernel/random/uuid
+++ sed s/UUID1/f8d67950-d00a-4c75-b236-00088eb1de0b/
+++ sed s/UUID2/a6e6d7a4-ca48-48bd-b56f-24acd58493bb/
+++ sed s/UUID3/dd394d05-ec16-4798-adc9-b914dcf76a02/
+++ sed s/UUID4/7fb354ea-0ffb-43bc-b307-e062a6dd42b2/
+++ chmod a+r /var/lib/mailinabox/mobileconfig.xml
+++ cat conf/mozilla-autoconfig.xml
+++ sed s/PRIMARY_HOSTNAME/box.example.com/
+++ chmod a+r /var/lib/mailinabox/mozilla-autoconfig.xml
++++ echo box.example.com
++++ idn2
+++ PUNY_PRIMARY_HOSTNAME=box.example.com
+++ cat conf/mta-sts.txt
+++ sed s/MODE/enforce/
+++ sed s/PRIMARY_HOSTNAME/box.example.com/
+++ chmod a+r /var/lib/mailinabox/mta-sts.txt
+++ '[' -d /home/user-data/www/static ']'
+++ mkdir -p /home/user-data/www/default
+++ '[' '!' -f /home/user-data/www/default/index.html ']'
+++ sed 's/{{PRIMARY_HOSTNAME}}/box.example.com/' conf/www_default.html
+++ sed 's#{{STORAGE_ROOT}}#/home/user-data#'
+++ chown -R user-data /home/user-data/www
+++ restart_service nginx
+++ hide_output service nginx restart
++++ mktemp
+++ OUTPUT=/tmp/tmp.TQldUngU8X
+++ set +e
+++ service nginx restart
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.TQldUngU8X
++++ php_version
++++ php --version
++++ head -n 1
++++ cut -d ' ' -f 2
++++ cut -d . -f 1,2
+++ restart_service php8.5-fpm
+++ hide_output service php8.5-fpm restart
++++ mktemp
+++ OUTPUT=/tmp/tmp.1r2hXN6CO9
+++ set +e
+++ service php8.5-fpm restart
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.1r2hXN6CO9
+++ ufw_allow http
+++ '[' -z 1 ']'
+++ ufw_allow https
+++ '[' -z 1 ']'
+++ usermod -a -G user-data www-data
++ source setup/php-imap.sh
+++ source setup/functions.sh
++++ set -euo pipefail
++++ export OS_UNSUPPORTED=0
++++ OS_UNSUPPORTED=0
++++ export OS_DEBIAN_10=1
++++ OS_DEBIAN_10=1
++++ export OS_UBUNTU_2004=2
++++ OS_UBUNTU_2004=2
++++ export OS_DEBIAN_11=3
++++ OS_DEBIAN_11=3
++++ export OS_UBUNTU_2204=4
++++ OS_UBUNTU_2204=4
++++ export OS_UBUNTU_2604=5
++++ OS_UBUNTU_2604=5
+++ source /etc/mailinabox.conf
++++ STORAGE_USER=user-data
++++ STORAGE_ROOT=/home/user-data
++++ PRIMARY_HOSTNAME=box.example.com
++++ PUBLIC_IP=52.7.11.124
++++ PUBLIC_IPV6=
++++ PRIVATE_IP=172.17.0.2
++++ PRIVATE_IPV6=
++++ GNUPGHOME=/home/user-data/.gnupg/
++++ MTA_STS_MODE=enforce
++++ PGPKEY=D908BEBA81E9D6E2CFFE97683E32495B1C3255F3
+++ php -m
+++ grep -qx imap
+++ echo 'Building the PHP imap extension...'
+++ apt_install php-dev libc-client2007e-dev libkrb5-dev libssl-dev pkg-config build-essential
+++ apt_get_quiet install php-dev libc-client2007e-dev libkrb5-dev libssl-dev pkg-config build-essential
+++ DEBIAN_FRONTEND=noninteractive
+++ hide_output apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install php-dev libc-client2007e-dev libkrb5-dev libssl-dev pkg-config build-essential
+Building the PHP imap extension...
++++ mktemp
+++ OUTPUT=/tmp/tmp.uPMFsnqUva
+++ set +e
+++ apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install php-dev libc-client2007e-dev libkrb5-dev libssl-dev pkg-config build-essential
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.uPMFsnqUva
+++ IMAP_VERSION=1.0.3
+++ IMAP_HASH=c308d7f8d14c88acb206936a3892bdccc8695f43
+++ wget_verify https://pecl.php.net/get/imap-1.0.3.tgz c308d7f8d14c88acb206936a3892bdccc8695f43 /tmp/imap.tgz
+++ URL=https://pecl.php.net/get/imap-1.0.3.tgz
+++ HASH=c308d7f8d14c88acb206936a3892bdccc8695f43
+++ DEST=/tmp/imap.tgz
+++ CHECKSUM='c308d7f8d14c88acb206936a3892bdccc8695f43  /tmp/imap.tgz'
+++ rm -f /tmp/imap.tgz
+++ hide_output wget -O /tmp/imap.tgz https://pecl.php.net/get/imap-1.0.3.tgz
++++ mktemp
+++ OUTPUT=/tmp/tmp.iGO3l08AxS
+++ set +e
+++ wget -O /tmp/imap.tgz https://pecl.php.net/get/imap-1.0.3.tgz
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.iGO3l08AxS
+++ echo 'c308d7f8d14c88acb206936a3892bdccc8695f43  /tmp/imap.tgz'
+++ sha1sum --check --strict
+++ rm -rf /tmp/imap-1.0.3
+++ tar -xzf /tmp/imap.tgz -C /tmp
+++ cd /tmp/imap-1.0.3
+++ phpize
+Configuring for:
+PHP Version:             8.5
+PHP Api Version:         20250925
+Zend Module Api No:      20250925
+Zend Extension Api No:   420250925
+configure.ac:154: warning: The macro 'AC_PROG_LIBTOOL' is obsolete.
+configure.ac:154: You should run autoupdate.
+build/libtool.m4:100: AC_PROG_LIBTOOL is expanded from...
+configure.ac:154: the top level
+++ ./configure --with-imap --with-imap-ssl --with-kerberos
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for a sed that does not truncate output... /usr/bin/sed
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... x86_64-pc-linux-gnu
+checking target system type... x86_64-pc-linux-gnu
+shtool:echo:Warning: unable to determine terminal sequence for bold mode
+shtool:echo:Warning: unable to determine terminal sequence for bold mode
+checking for gawk... no
+checking for nawk... nawk
+checking if nawk is broken... no
+checking for pkg-config... /usr/bin/pkg-config
+checking pkg-config is at least version 0.9.0... yes
+checking for cc... cc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether cc accepts -g... yes
+checking for cc option to enable C11 features... none needed
+checking how to run the C preprocessor... cc -E
+checking for egrep -e... (cached) /usr/bin/grep -E
+checking for icc... no
+checking for suncc... no
+checking for system library directory... lib
+checking if compiler supports -Wl,-rpath,... yes
+checking for PHP prefix... /usr
+checking for PHP includes... -I/usr/include/php/20250925 -I/usr/include/php/20250925/main -I/usr/include/php/20250925/TSRM -I/usr/include/php/20250925/Zend -I/usr/include/php/20250925/ext -I/usr/include/php/20250925/ext/date/lib
+checking for PHP extension directory... /usr/lib/php/20250925
+checking for PHP installed headers prefix... /usr/include/php/20250925
+checking if debugging is enabled... no
+checking if PHP is built with thread safety (ZTS)... no
+
+Configuring extension
+checking for IMAP support... yes, shared
+checking for IMAP Kerberos support... yes
+checking for IMAP SSL support... yes
+checking for utf8_mime2text signature... new
+checking for U8T_DECOMPOSE... yes
+checking for pam_start in -lpam... yes
+checking for crypt in -lcrypt... yes
+checking for krb5-gssapi krb5... yes
+checking for openssl >= 1.1.1... yes
+checking for utf8_to_mutf7... yes
+checking whether rfc822_output_address_list function is present... yes
+checking whether build with IMAP works... yes
+
+Configuring libtool
+checking how to print strings... printf
+checking for a sed that does not truncate output... (cached) /usr/bin/sed
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by cc... /usr/bin/x86_64-linux-gnu-ld
+checking if the linker (/usr/bin/x86_64-linux-gnu-ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /usr/bin/nm -B
+checking the name lister (/usr/bin/nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 3145728
+checking how to convert x86_64-pc-linux-gnu file names to x86_64-pc-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /usr/bin/x86_64-linux-gnu-ld option to reload object files... -r
+checking for file... file
+checking for objdump... objdump
+checking how to recognize dependent libraries... pass_all
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for ranlib... ranlib
+checking for ar... ar
+checking for archiver @FILE support... @
+checking for strip... strip
+checking for gawk... (cached) nawk
+checking command to parse /usr/bin/nm -B output from cc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for mt... no
+checking if : is a manifest tool... no
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if cc supports -fno-rtti -fno-exceptions... no
+checking for cc option to produce PIC... -fPIC -DPIC
+checking if cc PIC flag -fPIC -DPIC works... yes
+checking if cc static flag -static works... yes
+checking if cc supports -c -o file.o... yes
+checking if cc supports -c -o file.o... (cached) yes
+checking whether the cc linker (/usr/bin/x86_64-linux-gnu-ld -m elf_x86_64) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... no
+
+Generating files
+configure: creating build directories
+configure: creating Makefile
+configure: patching config.h.in
+configure: creating ./config.status
+config.status: creating config.h
+config.status: executing libtool commands
++++ nproc
+++ make -j4
+/bin/bash /tmp/imap-1.0.3/libtool --tag=CC --mode=compile cc -I. -I/tmp/imap-1.0.3 -I/usr/include/php/20250925 -I/usr/include/php/20250925/main -I/usr/include/php/20250925/TSRM -I/usr/include/php/20250925/Zend -I/usr/include/php/20250925/ext -I/usr/include/php/20250925/ext/date/lib -I/usr/include/c-client  -I/usr/include/c-client -DHAVE_CONFIG_H  -g -O2 -D_GNU_SOURCE   -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /tmp/imap-1.0.3/php_imap.c -o php_imap.lo  -MMD -MF php_imap.dep -MT php_imap.lo
+libtool: compile:  cc -I. -I/tmp/imap-1.0.3 -I/usr/include/php/20250925 -I/usr/include/php/20250925/main -I/usr/include/php/20250925/TSRM -I/usr/include/php/20250925/Zend -I/usr/include/php/20250925/ext -I/usr/include/php/20250925/ext/date/lib -I/usr/include/c-client -I/usr/include/c-client -DHAVE_CONFIG_H -g -O2 -D_GNU_SOURCE -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /tmp/imap-1.0.3/php_imap.c -MMD -MF php_imap.dep -MT php_imap.lo  -fPIC -DPIC -o .libs/php_imap.o
+/bin/bash /tmp/imap-1.0.3/libtool --tag=CC --mode=link cc -shared -I/usr/include/php/20250925 -I/usr/include/php/20250925/main -I/usr/include/php/20250925/TSRM -I/usr/include/php/20250925/Zend -I/usr/include/php/20250925/ext -I/usr/include/php/20250925/ext/date/lib -I/usr/include/c-client  -I/usr/include/c-client -DHAVE_CONFIG_H  -g -O2 -D_GNU_SOURCE    -o imap.la -export-dynamic -avoid-version -prefer-pic -module -rpath /tmp/imap-1.0.3/modules  php_imap.lo -Wl,-rpath,/usr/lib/x86_64-linux-gnu/mit-krb5 -L/usr/lib/x86_64-linux-gnu/mit-krb5 -lc-client -lcrypt -lpam -lgssapi_krb5 -lkrb5 -lk5crypto -lcom_err -lssl -lcrypto
+libtool: link: cc -shared  -fPIC -DPIC  .libs/php_imap.o   -L/usr/lib/x86_64-linux-gnu/mit-krb5 -lc-client -lcrypt -lpam -lgssapi_krb5 -lkrb5 -lk5crypto -lcom_err -lssl -lcrypto  -g -O2 -Wl,-rpath -Wl,/usr/lib/x86_64-linux-gnu/mit-krb5   -Wl,-soname -Wl,imap.so -o .libs/imap.so
+libtool: link: ( cd ".libs" && rm -f "imap.la" && ln -s "../imap.la" "imap.la" )
+/bin/bash /tmp/imap-1.0.3/libtool --tag=CC --mode=install cp ./imap.la /tmp/imap-1.0.3/modules
+libtool: install: cp ./.libs/imap.so /tmp/imap-1.0.3/modules/imap.so
+libtool: install: cp ./.libs/imap.lai /tmp/imap-1.0.3/modules/imap.la
+libtool: finish: PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/sbin" ldconfig -n /tmp/imap-1.0.3/modules
+----------------------------------------------------------------------
+Libraries have been installed in:
+   /tmp/imap-1.0.3/modules
+
+If you ever happen to want to link against installed libraries
+in a given directory, LIBDIR, you must either use libtool, and
+specify the full pathname of the library, or use the '-LLIBDIR'
+flag during linking and do at least one of the following:
+   - add LIBDIR to the 'LD_LIBRARY_PATH' environment variable
+     during execution
+   - add LIBDIR to the 'LD_RUN_PATH' environment variable
+     during linking
+   - use the '-Wl,-rpath -Wl,LIBDIR' linker flag
+   - have your system administrator add LIBDIR to '/etc/ld.so.conf'
+
+See any operating system documentation about shared libraries for
+more information, such as the ld(1) and ld.so(8) manual pages.
+----------------------------------------------------------------------
+
+Build complete.
+Don't forget to run 'make test'.
+
+++ make install
+Installing shared extensions:     /usr/lib/php/20250925/
+++ rm -rf /tmp/imap-1.0.3 /tmp/imap.tgz
++++ php_version
++++ php --version
++++ head -n 1
++++ cut -d ' ' -f 2
++++ cut -d . -f 1,2
+++ PHP_VER=8.5
+++ cat
+++ phpenmod -v 8.5 imap
+++ php -m
+++ grep -qx imap
++ source setup/webmail.sh
+++ source setup/functions.sh
++++ set -euo pipefail
++++ export OS_UNSUPPORTED=0
++++ OS_UNSUPPORTED=0
++++ export OS_DEBIAN_10=1
++++ OS_DEBIAN_10=1
++++ export OS_UBUNTU_2004=2
++++ OS_UBUNTU_2004=2
++++ export OS_DEBIAN_11=3
++++ OS_DEBIAN_11=3
++++ export OS_UBUNTU_2204=4
++++ OS_UBUNTU_2204=4
++++ export OS_UBUNTU_2604=5
++++ OS_UBUNTU_2604=5
+++ source /etc/mailinabox.conf
++++ STORAGE_USER=user-data
++++ STORAGE_ROOT=/home/user-data
++++ PRIMARY_HOSTNAME=box.example.com
++++ PUBLIC_IP=52.7.11.124
++++ PUBLIC_IPV6=
++++ PRIVATE_IP=172.17.0.2
++++ PRIVATE_IPV6=
++++ GNUPGHOME=/home/user-data/.gnupg/
++++ MTA_STS_MODE=enforce
++++ PGPKEY=D908BEBA81E9D6E2CFFE97683E32495B1C3255F3
+Installing Roundcube (webmail)...
+++ echo 'Installing Roundcube (webmail)...'
+++ apt_install dbconfig-common php-cli php-sqlite3 php-intl php-json php-common php-curl php-ldap php-gd libjs-jquery libjs-jquery-mousewheel libmagic1 php-mbstring php-gnupg
+++ apt_get_quiet install dbconfig-common php-cli php-sqlite3 php-intl php-json php-common php-curl php-ldap php-gd libjs-jquery libjs-jquery-mousewheel libmagic1 php-mbstring php-gnupg
+++ DEBIAN_FRONTEND=noninteractive
+++ hide_output apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install dbconfig-common php-cli php-sqlite3 php-intl php-json php-common php-curl php-ldap php-gd libjs-jquery libjs-jquery-mousewheel libmagic1 php-mbstring php-gnupg
++++ mktemp
+++ OUTPUT=/tmp/tmp.tE3VKx2er4
+++ set +e
+++ apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install dbconfig-common php-cli php-sqlite3 php-intl php-json php-common php-curl php-ldap php-gd libjs-jquery libjs-jquery-mousewheel libmagic1 php-mbstring php-gnupg
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.tE3VKx2er4
++++ get_os_code
+++++ lsb_release -is
++++ ID=Ubuntu
+++++ lsb_release -rs
++++ VER=26.04
++++ [[ Ubuntu == Debian ]]
++++ [[ Ubuntu == Ubuntu ]]
++++ [[ 26.04 == 20\.04 ]]
++++ [[ 26.04 == 22\.04 ]]
++++ [[ 26.04 == 26\.04 ]]
++++ echo 5
++++ return 0
+++ '[' 5 '!=' 5 ']'
+++ VERSION=1.7.7
+++ HASH=e77b664731aef4a2acc47e403c9c8d338009fb05
+++ PERSISTENT_LOGIN_VERSION=version-5.3.0
+++ HTML5_NOTIFIER_VERSION=5d85947e16ea9cac4544c59666fe0ff13ba2a44a
+++ CARDDAV_VERSION=5.1.5
+++ CARDDAV_HASH=6b291e67f6d54700aa9dc4a9801ea85f1c8e4bcb
+++ UPDATE_KEY=1.7.7:version-5.3.0:5d85947e16ea9cac4544c59666fe0ff13ba2a44a:5.1.5
+++ RCM_DIR=/usr/local/lib/roundcubemail
+++ RCM_PLUGIN_DIR=/usr/local/lib/roundcubemail/plugins
+++ RCM_CONFIG=/usr/local/lib/roundcubemail/config/config.inc.php
+++ needs_update=0
+++ '[' '!' -f /usr/local/lib/roundcubemail/version ']'
+++ needs_update=1
+++ '[' 1 == 1 ']'
+++ '[' -f /usr/local/lib/roundcubemail/version ']'
+++ wget_verify https://github.com/roundcube/roundcubemail/releases/download/1.7.7/roundcubemail-1.7.7-complete.tar.gz e77b664731aef4a2acc47e403c9c8d338009fb05 /tmp/roundcube.tgz
+++ URL=https://github.com/roundcube/roundcubemail/releases/download/1.7.7/roundcubemail-1.7.7-complete.tar.gz
+++ HASH=e77b664731aef4a2acc47e403c9c8d338009fb05
+++ DEST=/tmp/roundcube.tgz
+++ CHECKSUM='e77b664731aef4a2acc47e403c9c8d338009fb05  /tmp/roundcube.tgz'
+++ rm -f /tmp/roundcube.tgz
+++ hide_output wget -O /tmp/roundcube.tgz https://github.com/roundcube/roundcubemail/releases/download/1.7.7/roundcubemail-1.7.7-complete.tar.gz
++++ mktemp
+++ OUTPUT=/tmp/tmp.ngYwVDeHXT
+++ set +e
+++ wget -O /tmp/roundcube.tgz https://github.com/roundcube/roundcubemail/releases/download/1.7.7/roundcubemail-1.7.7-complete.tar.gz
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.ngYwVDeHXT
+++ echo 'e77b664731aef4a2acc47e403c9c8d338009fb05  /tmp/roundcube.tgz'
+++ sha1sum --check --strict
+++ tar -C /usr/local/lib --no-same-owner -zxf /tmp/roundcube.tgz
+++ rm -rf /usr/local/lib/roundcubemail
+++ mv /usr/local/lib/roundcubemail-1.7.7/ /usr/local/lib/roundcubemail
+++ rm -f /tmp/roundcube.tgz
+++ git_clone https://github.com/mfreiholz/persistent_login.git version-5.3.0 '' /usr/local/lib/roundcubemail/plugins/persistent_login
+++ REPO=https://github.com/mfreiholz/persistent_login.git
+++ TREEISH=version-5.3.0
+++ SUBDIR=
+++ TARGETPATH=/usr/local/lib/roundcubemail/plugins/persistent_login
+++ TMPPATH=/tmp/git-clone-91
+++ rm -rf /tmp/git-clone-91 /usr/local/lib/roundcubemail/plugins/persistent_login
+++ git clone -q https://github.com/mfreiholz/persistent_login.git /tmp/git-clone-91
+++ cd /tmp/git-clone-91
+++ git checkout -q version-5.3.0
+++ mv /tmp/git-clone-91/ /usr/local/lib/roundcubemail/plugins/persistent_login
+++ rm -rf /tmp/git-clone-91
+++ git_clone https://github.com/kitist/html5_notifier.git 5d85947e16ea9cac4544c59666fe0ff13ba2a44a '' /usr/local/lib/roundcubemail/plugins/html5_notifier
+++ REPO=https://github.com/kitist/html5_notifier.git
+++ TREEISH=5d85947e16ea9cac4544c59666fe0ff13ba2a44a
+++ SUBDIR=
+++ TARGETPATH=/usr/local/lib/roundcubemail/plugins/html5_notifier
+++ TMPPATH=/tmp/git-clone-91
+++ rm -rf /tmp/git-clone-91 /usr/local/lib/roundcubemail/plugins/html5_notifier
+++ git clone -q https://github.com/kitist/html5_notifier.git /tmp/git-clone-91
+++ cd /tmp/git-clone-91
+++ git checkout -q 5d85947e16ea9cac4544c59666fe0ff13ba2a44a
+++ mv /tmp/git-clone-91/ /usr/local/lib/roundcubemail/plugins/html5_notifier
+++ rm -rf /tmp/git-clone-91
+++ wget_verify https://github.com/mstilkerich/rcmcarddav/releases/download/v5.1.5/carddav-v5.1.5.tar.gz 6b291e67f6d54700aa9dc4a9801ea85f1c8e4bcb /tmp/carddav.tar.gz
+++ URL=https://github.com/mstilkerich/rcmcarddav/releases/download/v5.1.5/carddav-v5.1.5.tar.gz
+++ HASH=6b291e67f6d54700aa9dc4a9801ea85f1c8e4bcb
+++ DEST=/tmp/carddav.tar.gz
+++ CHECKSUM='6b291e67f6d54700aa9dc4a9801ea85f1c8e4bcb  /tmp/carddav.tar.gz'
+++ rm -f /tmp/carddav.tar.gz
+++ hide_output wget -O /tmp/carddav.tar.gz https://github.com/mstilkerich/rcmcarddav/releases/download/v5.1.5/carddav-v5.1.5.tar.gz
++++ mktemp
+++ OUTPUT=/tmp/tmp.w7I3LOFFfN
+++ set +e
+++ wget -O /tmp/carddav.tar.gz https://github.com/mstilkerich/rcmcarddav/releases/download/v5.1.5/carddav-v5.1.5.tar.gz
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.w7I3LOFFfN
+++ echo '6b291e67f6d54700aa9dc4a9801ea85f1c8e4bcb  /tmp/carddav.tar.gz'
+++ sha1sum --check --strict
+++ tar -C /usr/local/lib/roundcubemail/plugins -zxf /tmp/carddav.tar.gz
+++ rm -f /tmp/carddav.tar.gz
+++ echo 1.7.7:version-5.3.0:5d85947e16ea9cac4544c59666fe0ff13ba2a44a:5.1.5
++++ dd if=/dev/urandom bs=1 count=32
++++ base64
++++ sed s/=//g
+++ SECRET_KEY=3giSpGnqenDWTme52yvTsL4a9KAHvJpmmDwlLgi2coA
+++ cat
+++ mkdir -p /home/user-data/.enigma/
+++ chmod 700 /home/user-data/.enigma/
+++ chown www-data:www-data /home/user-data/.enigma/
+++ cat
+++ cat
+++ mkdir -p /var/log/roundcubemail /var/tmp/roundcubemail /home/user-data/mail/roundcube
+++ chown -R www-data.www-data /var/log/roundcubemail /var/tmp/roundcubemail /home/user-data/mail/roundcube
+chown: warning: '.' should be ':': 'www-data.www-data'
+++ sudo -u www-data touch /var/log/roundcubemail/errors.log
+++ cp /usr/local/lib/roundcubemail/plugins/password/config.inc.php.dist /usr/local/lib/roundcubemail/plugins/password/config.inc.php
+++ management/editconf.py /usr/local/lib/roundcubemail/plugins/password/config.inc.php -c // '$config['\''password_driver'\''] = '\''miab'\'';' '$config['\''password_minimum_length'\''] = 8;' '$config['\''password_miab_url'\''] = '\''http://127.0.0.1:10222/'\'';' '$config['\''password_miab_user'\''] = '\'''\'';' '$config['\''password_miab_pass'\''] = '\'''\'';'
+++ usermod -a -G dovecot www-data
+++ chown root.www-data /home/user-data/mail
+chown: warning: '.' should be ':': 'root.www-data'
+++ chmod 775 /home/user-data/mail
+++ chown root.www-data /home/user-data/mail/users.sqlite
+chown: warning: '.' should be ':': 'root.www-data'
+++ chmod 664 /home/user-data/mail/users.sqlite
+++ chown -f -R root.www-data /usr/local/lib/roundcubemail/plugins/carddav
+chown: warning: '.' should be ':': 'root.www-data'
+++ chmod -R 774 /usr/local/lib/roundcubemail/plugins/carddav
+++ php /usr/local/lib/roundcubemail/bin/updatedb.sh --dir /usr/local/lib/roundcubemail/SQL --package roundcube
+++ chown www-data:www-data /home/user-data/mail/roundcube/roundcube.sqlite
+++ chmod 664 /home/user-data/mail/roundcube/roundcube.sqlite
+++ php -m
+++ grep -qx imap
++++ php_version
++++ php --version
++++ head -n 1
++++ cut -d ' ' -f 2
++++ cut -d . -f 1,2
+++ phpenmod -v 8.5 imap
++++ php_version
++++ php --version
++++ head -n 1
++++ cut -d . -f 1,2
++++ cut -d ' ' -f 2
+++ restart_service php8.5-fpm
+++ hide_output service php8.5-fpm restart
++++ mktemp
+++ OUTPUT=/tmp/tmp.8bEpEHVvKz
+++ set +e
+++ service php8.5-fpm restart
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.8bEpEHVvKz
++ source setup/nextcloud.sh
+++ source setup/functions.sh
++++ set -euo pipefail
++++ export OS_UNSUPPORTED=0
++++ OS_UNSUPPORTED=0
++++ export OS_DEBIAN_10=1
++++ OS_DEBIAN_10=1
++++ export OS_UBUNTU_2004=2
++++ OS_UBUNTU_2004=2
++++ export OS_DEBIAN_11=3
++++ OS_DEBIAN_11=3
++++ export OS_UBUNTU_2204=4
++++ OS_UBUNTU_2204=4
++++ export OS_UBUNTU_2604=5
++++ OS_UBUNTU_2604=5
+++ source /etc/mailinabox.conf
++++ STORAGE_USER=user-data
++++ STORAGE_ROOT=/home/user-data
++++ PRIMARY_HOSTNAME=box.example.com
++++ PUBLIC_IP=52.7.11.124
++++ PUBLIC_IPV6=
++++ PRIVATE_IP=172.17.0.2
++++ PRIVATE_IPV6=
++++ GNUPGHOME=/home/user-data/.gnupg/
++++ MTA_STS_MODE=enforce
++++ PGPKEY=D908BEBA81E9D6E2CFFE97683E32495B1C3255F3
+Installing Nextcloud (contacts/calendar)...
+++ echo 'Installing Nextcloud (contacts/calendar)...'
+++ nextcloud_ver=35.0.4
+++ nextcloud_hash=d0fc2502ca20776264b0bbba8dce7e48653553cf
+++ contacts_ver=8.10.2
+++ contacts_hash=9e50503085890fda0dbc4c2316e0323c95241851
+++ calendar_ver=6.7.1
+++ calendar_hash=602245dac8cc819d22018baeec9c0dd186f46377
+++ user_external_ver=4.0.0
+++ user_external_hash=214497dd8691f279ba3740797c565310f0793054
+++ apt-get purge -qq -y 'owncloud*'
+++ apt_install php php-fpm php-cli php-sqlite3 php-gd php-curl php-pear curl php-dev php-xml php-mbstring php-zip php-apcu php-json php-intl php-imagick php-gmp php-bcmath
+++ apt_get_quiet install php php-fpm php-cli php-sqlite3 php-gd php-curl php-pear curl php-dev php-xml php-mbstring php-zip php-apcu php-json php-intl php-imagick php-gmp php-bcmath
+++ DEBIAN_FRONTEND=noninteractive
+++ hide_output apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install php php-fpm php-cli php-sqlite3 php-gd php-curl php-pear curl php-dev php-xml php-mbstring php-zip php-apcu php-json php-intl php-imagick php-gmp php-bcmath
++++ mktemp
+++ OUTPUT=/tmp/tmp.XChs1V2yDL
+++ set +e
+++ apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install php php-fpm php-cli php-sqlite3 php-gd php-curl php-pear curl php-dev php-xml php-mbstring php-zip php-apcu php-json php-intl php-imagick php-gmp php-bcmath
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.XChs1V2yDL
+++ phpenmod apcu
++++ php_version
++++ php --version
++++ head -n 1
++++ cut -d ' ' -f 2
++++ cut -d . -f 1,2
+++ management/editconf.py /etc/php/8.5/mods-available/apcu.ini -c ';' apc.enabled=1 apc.enable_cli=1
++++ php_version
++++ php --version
++++ head -n 1
++++ cut -d ' ' -f 2
++++ cut -d . -f 1,2
+++ management/editconf.py /etc/php/8.5/cli/php.ini -c ';' apc.enable_cli=1
++++ /bin/mktemp
+++ CONFIG_TEMP=/tmp/tmp.Clw80HgHzi
+++ '[' -f /home/user-data/owncloud/config.php ']'
+++ CURRENT_NEXTCLOUD_VER=
+++ '[' '!' -d /usr/local/lib/owncloud/ ']'
++++ php_version
++++ php --version
++++ head -n 1
++++ cut -d ' ' -f 2
++++ cut -d . -f 1,2
+++ service php8.5-fpm stop
++++ date +%Y-%m-%d-%T
+++ BACKUP_DIRECTORY=/home/user-data/owncloud-backup/2026-12-17-10:44:49
+++ mkdir -p /home/user-data/owncloud-backup/2026-12-17-10:44:49
+++ '[' -d /usr/local/lib/owncloud/ ']'
+++ '[' -e /home/user-data/owncloud/owncloud.db ']'
+++ '[' -e /home/user-data/owncloud/config.php ']'
+++ '[' '!' -z ']'
+++ InstallNextcloud 35.0.4 d0fc2502ca20776264b0bbba8dce7e48653553cf 8.10.2 9e50503085890fda0dbc4c2316e0323c95241851 6.7.1 602245dac8cc819d22018baeec9c0dd186f46377 4.0.0 214497dd8691f279ba3740797c565310f0793054
+++ version=35.0.4
+++ hash=d0fc2502ca20776264b0bbba8dce7e48653553cf
+++ version_contacts=8.10.2
+++ hash_contacts=9e50503085890fda0dbc4c2316e0323c95241851
+++ version_calendar=6.7.1
+++ hash_calendar=602245dac8cc819d22018baeec9c0dd186f46377
+++ version_user_external=4.0.0
+++ hash_user_external=214497dd8691f279ba3740797c565310f0793054
+++ echo
+
+Upgrading to Nextcloud version 35.0.4
+
+++ echo 'Upgrading to Nextcloud version 35.0.4'
+++ echo
+++ wget_verify https://download.nextcloud.com/server/releases/nextcloud-35.0.4.zip d0fc2502ca20776264b0bbba8dce7e48653553cf /tmp/nextcloud.zip
+++ URL=https://download.nextcloud.com/server/releases/nextcloud-35.0.4.zip
+++ HASH=d0fc2502ca20776264b0bbba8dce7e48653553cf
+++ DEST=/tmp/nextcloud.zip
+++ CHECKSUM='d0fc2502ca20776264b0bbba8dce7e48653553cf  /tmp/nextcloud.zip'
+++ rm -f /tmp/nextcloud.zip
+++ hide_output wget -O /tmp/nextcloud.zip https://download.nextcloud.com/server/releases/nextcloud-35.0.4.zip
++++ mktemp
+++ OUTPUT=/tmp/tmp.k4vtkc5ufh
+++ set +e
+++ wget -O /tmp/nextcloud.zip https://download.nextcloud.com/server/releases/nextcloud-35.0.4.zip
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.k4vtkc5ufh
+++ echo 'd0fc2502ca20776264b0bbba8dce7e48653553cf  /tmp/nextcloud.zip'
+++ sha1sum --check --strict
+++ rm -rf /usr/local/lib/owncloud
+++ unzip -q /tmp/nextcloud.zip -d /usr/local/lib
+++ mv /usr/local/lib/nextcloud /usr/local/lib/owncloud
+++ rm -f /tmp/nextcloud.zip
+++ mkdir -p /usr/local/lib/owncloud/apps
+++ IFS=.
+++ read -a checkVer
+++ unset IFS
+++ '[' 8 -gt 4 ']'
+++ wget_verify https://github.com/nextcloud-releases/contacts/releases/download/v8.10.2/contacts-v8.10.2.tar.gz 9e50503085890fda0dbc4c2316e0323c95241851 /tmp/contacts.tgz
+++ URL=https://github.com/nextcloud-releases/contacts/releases/download/v8.10.2/contacts-v8.10.2.tar.gz
+++ HASH=9e50503085890fda0dbc4c2316e0323c95241851
+++ DEST=/tmp/contacts.tgz
+++ CHECKSUM='9e50503085890fda0dbc4c2316e0323c95241851  /tmp/contacts.tgz'
+++ rm -f /tmp/contacts.tgz
+++ hide_output wget -O /tmp/contacts.tgz https://github.com/nextcloud-releases/contacts/releases/download/v8.10.2/contacts-v8.10.2.tar.gz
++++ mktemp
+++ OUTPUT=/tmp/tmp.totZ217H2y
+++ set +e
+++ wget -O /tmp/contacts.tgz https://github.com/nextcloud-releases/contacts/releases/download/v8.10.2/contacts-v8.10.2.tar.gz
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.totZ217H2y
+++ echo '9e50503085890fda0dbc4c2316e0323c95241851  /tmp/contacts.tgz'
+++ sha1sum --check --strict
+++ tar xf /tmp/contacts.tgz -C /usr/local/lib/owncloud/apps/
+++ rm /tmp/contacts.tgz
+++ IFS=.
+++ read -a checkVer
+++ unset IFS
+++ '[' 6 -eq 2 -a 7 -gt 2 ']'
+++ '[' 6 -gt 2 ']'
+++ wget_verify https://github.com/nextcloud-releases/calendar/releases/download/v6.7.1/calendar-v6.7.1.tar.gz 602245dac8cc819d22018baeec9c0dd186f46377 /tmp/calendar.tgz
+++ URL=https://github.com/nextcloud-releases/calendar/releases/download/v6.7.1/calendar-v6.7.1.tar.gz
+++ HASH=602245dac8cc819d22018baeec9c0dd186f46377
+++ DEST=/tmp/calendar.tgz
+++ CHECKSUM='602245dac8cc819d22018baeec9c0dd186f46377  /tmp/calendar.tgz'
+++ rm -f /tmp/calendar.tgz
+++ hide_output wget -O /tmp/calendar.tgz https://github.com/nextcloud-releases/calendar/releases/download/v6.7.1/calendar-v6.7.1.tar.gz
++++ mktemp
+++ OUTPUT=/tmp/tmp.jEQ7OrcO4J
+++ set +e
+++ wget -O /tmp/calendar.tgz https://github.com/nextcloud-releases/calendar/releases/download/v6.7.1/calendar-v6.7.1.tar.gz
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.jEQ7OrcO4J
+++ echo '602245dac8cc819d22018baeec9c0dd186f46377  /tmp/calendar.tgz'
+++ sha1sum --check --strict
+++ tar xf /tmp/calendar.tgz -C /usr/local/lib/owncloud/apps/
+++ rm /tmp/calendar.tgz
+++ '[' -n 4.0.0 ']'
+++ IFS=.
+++ read -a checkVer
+++ unset IFS
+++ '[' 4 -gt 2 ']'
+++ wget_verify https://github.com/nextcloud-releases/user_external/releases/download/v4.0.0/user_external-v4.0.0.tar.gz 214497dd8691f279ba3740797c565310f0793054 /tmp/user_external.tgz
+++ URL=https://github.com/nextcloud-releases/user_external/releases/download/v4.0.0/user_external-v4.0.0.tar.gz
+++ HASH=214497dd8691f279ba3740797c565310f0793054
+++ DEST=/tmp/user_external.tgz
+++ CHECKSUM='214497dd8691f279ba3740797c565310f0793054  /tmp/user_external.tgz'
+++ rm -f /tmp/user_external.tgz
+++ hide_output wget -O /tmp/user_external.tgz https://github.com/nextcloud-releases/user_external/releases/download/v4.0.0/user_external-v4.0.0.tar.gz
++++ mktemp
+++ OUTPUT=/tmp/tmp.xNlWOhn6LX
+++ set +e
+++ wget -O /tmp/user_external.tgz https://github.com/nextcloud-releases/user_external/releases/download/v4.0.0/user_external-v4.0.0.tar.gz
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.xNlWOhn6LX
+++ echo '214497dd8691f279ba3740797c565310f0793054  /tmp/user_external.tgz'
+++ sha1sum --check --strict
+++ tar -xf /tmp/user_external.tgz -C /usr/local/lib/owncloud/apps/
+++ rm /tmp/user_external.tgz
+++ sed -i 's/max-version="34"/max-version="35"/' /usr/local/lib/owncloud/apps/user_external/appinfo/info.xml
+++ chmod 750 /usr/local/lib/owncloud/apps /usr/local/lib/owncloud/config
+++ ln -sf /home/user-data/owncloud/config.php /usr/local/lib/owncloud/config/config.php
+++ chown -f -R www-data.www-data /home/user-data/owncloud /usr/local/lib/owncloud
+chown: warning: '.' should be ':': 'www-data.www-data'
+++ /bin/true
+++ '[' -e /home/user-data/owncloud/owncloud.db ']'
+++ '[' '!' -f /home/user-data/owncloud/owncloud.db ']'
+++ mkdir -p /home/user-data/owncloud
++++ echo box.example.com
++++ sha1sum
++++ fold -w 10
++++ head -n 1
+++ instanceid=oc8b34c123a5
+++ cat
++++ dd if=/dev/urandom bs=1 count=40
++++ sha1sum
++++ head -n 1
++++ fold -w 30
+++ adminpassword=c83e0031b754bbbba0058debe6c331
+++ cat
+++ chown -R www-data.www-data /home/user-data/owncloud /usr/local/lib/owncloud
+chown: warning: '.' should be ':': 'www-data.www-data'
+++ cd /usr/local/lib/owncloud
+++ sudo -u www-data php /usr/local/lib/owncloud/index.php
++++ cat /etc/timezone
+++ TIMEZONE=Etc/UTC
+++ php
+++ mv /tmp/tmp.Clw80HgHzi /home/user-data/owncloud/config.php
+++ chown www-data.www-data /home/user-data/owncloud/config.php
+chown: warning: '.' should be ':': 'www-data.www-data'
+++ hide_output sudo -u www-data php /usr/local/lib/owncloud/console.php app:disable firstrunwizard
++++ mktemp
+++ OUTPUT=/tmp/tmp.y5I1RKMwTn
+++ set +e
+++ sudo -u www-data php /usr/local/lib/owncloud/console.php app:disable firstrunwizard
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.y5I1RKMwTn
+++ hide_output sudo -u www-data php /usr/local/lib/owncloud/console.php app:enable user_external
++++ mktemp
+++ OUTPUT=/tmp/tmp.PnfFC9G1yQ
+++ set +e
+++ sudo -u www-data php /usr/local/lib/owncloud/console.php app:enable user_external
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.PnfFC9G1yQ
+++ hide_output sudo -u www-data php /usr/local/lib/owncloud/console.php app:enable contacts
++++ mktemp
+++ OUTPUT=/tmp/tmp.joQGK5W25Y
+++ set +e
+++ sudo -u www-data php /usr/local/lib/owncloud/console.php app:enable contacts
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.joQGK5W25Y
+++ hide_output sudo -u www-data php /usr/local/lib/owncloud/console.php app:enable calendar
++++ mktemp
+++ OUTPUT=/tmp/tmp.nHOaxjnC8r
+++ set +e
+++ sudo -u www-data php /usr/local/lib/owncloud/console.php app:enable calendar
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.nHOaxjnC8r
+++ sudo -u www-data php /usr/local/lib/owncloud/occ upgrade
+No upgrade required.
+
+Note: This command triggers the upgrade actions associated with a new version. The new version's updated source files must be deployed in advance.
+See the upgrade documentation: https://docs.nextcloud.com/server/35/go.php?to=admin-update for more information.
+++ '[' '(' 0 -ne 0 ')' -a '(' 0 -ne 3 ')' ']'
+++ sudo -u www-data php /usr/local/lib/owncloud/occ app:disable photos dashboard activity
+++ grep -v 'No such app enabled'
+photos 8.0.0 disabled
+dashboard 8.0.0 disabled
+activity 8.0.0 disabled
++++ php_version
++++ php --version
++++ head -n 1
++++ cut -d ' ' -f 2
++++ cut -d . -f 1,2
+++ management/editconf.py /etc/php/8.5/fpm/php.ini -c ';' upload_max_filesize=16G post_max_size=16G output_buffering=16384 memory_limit=512M max_execution_time=600 short_open_tag=On
++++ php_version
++++ php --version
++++ head -n 1
++++ cut -d ' ' -f 2
++++ cut -d . -f 1,2
+++ opcache_ini=/etc/php/8.5/mods-available/opcache.ini
+++ touch /etc/php/8.5/mods-available/opcache.ini
++++ php_version
++++ php --version
++++ head -n 1
++++ cut -d ' ' -f 2
++++ cut -d . -f 1,2
+++ ln -sfn ../mods-available/opcache.ini /etc/php/8.5/cli/conf.d/10-opcache.ini
++++ php_version
++++ php --version
++++ head -n 1
++++ cut -d . -f 1,2
++++ cut -d ' ' -f 2
+++ ln -sfn ../mods-available/opcache.ini /etc/php/8.5/fpm/conf.d/10-opcache.ini
+++ management/editconf.py /etc/php/8.5/mods-available/opcache.ini -c ';' opcache.enable=1 opcache.enable_cli=1 opcache.interned_strings_buffer=8 opcache.max_accelerated_files=10000 opcache.memory_consumption=128 opcache.save_comments=1 opcache.revalidate_freq=1
+++ sqlite3 /home/user-data/owncloud/owncloud.db 'UPDATE oc_users_external SET backend='\''127.0.0.1'\'';'
+++ cat
+++ chmod +x /etc/cron.d/mailinabox-nextcloud
++++ php_version
++++ php --version
++++ head -n 1
++++ cut -d ' ' -f 2
++++ cut -d . -f 1,2
+++ restart_service php8.5-fpm
+++ hide_output service php8.5-fpm restart
++++ mktemp
+++ OUTPUT=/tmp/tmp.qA93CdfAu1
+++ set +e
+++ service php8.5-fpm restart
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.qA93CdfAu1
++ source setup/zpush.sh
+++ source setup/functions.sh
++++ set -euo pipefail
++++ export OS_UNSUPPORTED=0
++++ OS_UNSUPPORTED=0
++++ export OS_DEBIAN_10=1
++++ OS_DEBIAN_10=1
++++ export OS_UBUNTU_2004=2
++++ OS_UBUNTU_2004=2
++++ export OS_DEBIAN_11=3
++++ OS_DEBIAN_11=3
++++ export OS_UBUNTU_2204=4
++++ OS_UBUNTU_2204=4
++++ export OS_UBUNTU_2604=5
++++ OS_UBUNTU_2604=5
+++ source /etc/mailinabox.conf
++++ STORAGE_USER=user-data
++++ STORAGE_ROOT=/home/user-data
++++ PRIMARY_HOSTNAME=box.example.com
++++ PUBLIC_IP=52.7.11.124
++++ PUBLIC_IPV6=
++++ PRIVATE_IP=172.17.0.2
++++ PRIVATE_IPV6=
++++ GNUPGHOME=/home/user-data/.gnupg/
++++ MTA_STS_MODE=enforce
++++ PGPKEY=D908BEBA81E9D6E2CFFE97683E32495B1C3255F3
+++ php -m
+++ grep -qx imap
+++ echo 'Installing Z-Push (Exchange/ActiveSync server)...'
+++ apt_install php-soap libawl-php php-xml
+++ apt_get_quiet install php-soap libawl-php php-xml
+++ DEBIAN_FRONTEND=noninteractive
+++ hide_output apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install php-soap libawl-php php-xml
+Installing Z-Push (Exchange/ActiveSync server)...
++++ mktemp
+++ OUTPUT=/tmp/tmp.FQ2DsUxX4p
+++ set +e
+++ apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install php-soap libawl-php php-xml
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.FQ2DsUxX4p
++++ php_version
++++ php --version
++++ head -n 1
++++ cut -d ' ' -f 2
++++ cut -d . -f 1,2
+++ phpenmod -v 8.5 imap
+++ VERSION=2.8.0
+++ TARGETHASH=32cda22c06db369ac70ecf1ff2b64efcf1b3ae0c
+++ needs_update=0
+++ '[' '!' -f /usr/local/lib/z-push/version ']'
+++ needs_update=1
+++ '[' 1 == 1 ']'
+++ wget_verify https://github.com/Z-Hub/Z-Push/archive/refs/tags/2.8.0.zip 32cda22c06db369ac70ecf1ff2b64efcf1b3ae0c /tmp/z-push.zip
+++ URL=https://github.com/Z-Hub/Z-Push/archive/refs/tags/2.8.0.zip
+++ HASH=32cda22c06db369ac70ecf1ff2b64efcf1b3ae0c
+++ DEST=/tmp/z-push.zip
+++ CHECKSUM='32cda22c06db369ac70ecf1ff2b64efcf1b3ae0c  /tmp/z-push.zip'
+++ rm -f /tmp/z-push.zip
+++ hide_output wget -O /tmp/z-push.zip https://github.com/Z-Hub/Z-Push/archive/refs/tags/2.8.0.zip
++++ mktemp
+++ OUTPUT=/tmp/tmp.ZqhYDYKj2I
+++ set +e
+++ wget -O /tmp/z-push.zip https://github.com/Z-Hub/Z-Push/archive/refs/tags/2.8.0.zip
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.ZqhYDYKj2I
+++ echo '32cda22c06db369ac70ecf1ff2b64efcf1b3ae0c  /tmp/z-push.zip'
+++ sha1sum --check --strict
+++ rm -rf /usr/local/lib/z-push /tmp/z-push
+++ unzip -q /tmp/z-push.zip -d /tmp/z-push
+++ mv /tmp/z-push/Z-Push-2.8.0/src /usr/local/lib/z-push
+++ rm -rf /tmp/z-push.zip /tmp/z-push
+++ rm -f /usr/sbin/z-push-admin /usr/sbin/z-push-top
+++ echo 2.8.0
++++ cat /etc/timezone
+++ sed -i 's^define('\''TIMEZONE'\'', .*^define('\''TIMEZONE'\'', '\''Etc/UTC'\'');^' /usr/local/lib/z-push/config.php
+++ sed -i 's/define('\''BACKEND_PROVIDER'\'', .*/define('\''BACKEND_PROVIDER'\'', '\''BackendCombined'\'');/' /usr/local/lib/z-push/config.php
+++ sed -i 's/define('\''USE_FULLEMAIL_FOR_LOGIN'\'', .*/define('\''USE_FULLEMAIL_FOR_LOGIN'\'', true);/' /usr/local/lib/z-push/config.php
+++ sed -i 's/define('\''LOG_MEMORY_PROFILER'\'', .*/define('\''LOG_MEMORY_PROFILER'\'', false);/' /usr/local/lib/z-push/config.php
+++ sed -i 's/define('\''BUG68532FIXED'\'', .*/define('\''BUG68532FIXED'\'', false);/' /usr/local/lib/z-push/config.php
+++ sed -i 's/define('\''LOGLEVEL'\'', .*/define('\''LOGLEVEL'\'', LOGLEVEL_ERROR);/' /usr/local/lib/z-push/config.php
+++ rm -f /usr/local/lib/z-push/backend/combined/config.php
+++ cp conf/zpush/backend_combined.php /usr/local/lib/z-push/backend/combined/config.php
+++ rm -f /usr/local/lib/z-push/backend/imap/config.php
+++ cp conf/zpush/backend_imap.php /usr/local/lib/z-push/backend/imap/config.php
+++ sed -i s%STORAGE_ROOT%/home/user-data% /usr/local/lib/z-push/backend/imap/config.php
+++ rm -f /usr/local/lib/z-push/backend/carddav/config.php
+++ cp conf/zpush/backend_carddav.php /usr/local/lib/z-push/backend/carddav/config.php
+++ rm -f /usr/local/lib/z-push/backend/caldav/config.php
+++ cp conf/zpush/backend_caldav.php /usr/local/lib/z-push/backend/caldav/config.php
+++ rm -f /usr/local/lib/z-push/autodiscover/config.php
+++ cp conf/zpush/autodiscover_config.php /usr/local/lib/z-push/autodiscover/config.php
+++ sed -i s/PRIMARY_HOSTNAME/box.example.com/ /usr/local/lib/z-push/autodiscover/config.php
++++ cat /etc/timezone
+++ sed -i 's^define('\''TIMEZONE'\'', .*^define('\''TIMEZONE'\'', '\''Etc/UTC'\'');^' /usr/local/lib/z-push/autodiscover/config.php
+++ mkdir -p /var/log/z-push
+++ mkdir -p /var/lib/z-push
+++ chmod 750 /var/log/z-push
+++ chmod 750 /var/lib/z-push
+++ chown www-data:www-data /var/log/z-push
+++ chown www-data:www-data /var/lib/z-push
+++ cat
++++ php_version
++++ php --version
++++ head -n 1
++++ cut -d ' ' -f 2
++++ cut -d . -f 1,2
+++ restart_service php8.5-fpm
+++ hide_output service php8.5-fpm restart
++++ mktemp
+++ OUTPUT=/tmp/tmp.RpeOU3Ne9h
+++ set +e
+++ service php8.5-fpm restart
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.RpeOU3Ne9h
+++ hide_output php /usr/local/lib/z-push/z-push-admin.php -a fixstates
++++ mktemp
+++ OUTPUT=/tmp/tmp.oe5pUxqA8e
+++ set +e
+++ php /usr/local/lib/z-push/z-push-admin.php -a fixstates
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.oe5pUxqA8e
++ source setup/management.sh
+++ source setup/functions.sh
++++ set -euo pipefail
++++ export OS_UNSUPPORTED=0
++++ OS_UNSUPPORTED=0
++++ export OS_DEBIAN_10=1
++++ OS_DEBIAN_10=1
++++ export OS_UBUNTU_2004=2
++++ OS_UBUNTU_2004=2
++++ export OS_DEBIAN_11=3
++++ OS_DEBIAN_11=3
++++ export OS_UBUNTU_2204=4
++++ OS_UBUNTU_2204=4
++++ export OS_UBUNTU_2604=5
++++ OS_UBUNTU_2604=5
+++ source /etc/mailinabox.conf
++++ STORAGE_USER=user-data
++++ STORAGE_ROOT=/home/user-data
++++ PRIMARY_HOSTNAME=box.example.com
++++ PUBLIC_IP=52.7.11.124
++++ PUBLIC_IPV6=
++++ PRIVATE_IP=172.17.0.2
++++ PRIVATE_IPV6=
++++ GNUPGHOME=/home/user-data/.gnupg/
++++ MTA_STS_MODE=enforce
++++ PGPKEY=D908BEBA81E9D6E2CFFE97683E32495B1C3255F3
+Installing Mail-in-a-Box system management daemon...
+++ echo 'Installing Mail-in-a-Box system management daemon...'
+++ apt_install python3-pip python3-gpg virtualenv certbot rsync duplicity librsync2t64 python3-fasteners python3-lockfile gcc python3-dev gettext
+++ apt_get_quiet install python3-pip python3-gpg virtualenv certbot rsync duplicity librsync2t64 python3-fasteners python3-lockfile gcc python3-dev gettext
+++ DEBIAN_FRONTEND=noninteractive
+++ hide_output apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install python3-pip python3-gpg virtualenv certbot rsync duplicity librsync2t64 python3-fasteners python3-lockfile gcc python3-dev gettext
++++ mktemp
+++ OUTPUT=/tmp/tmp.GECVgmtKOB
+++ set +e
+++ apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install python3-pip python3-gpg virtualenv certbot rsync duplicity librsync2t64 python3-fasteners python3-lockfile gcc python3-dev gettext
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.GECVgmtKOB
+++ apt_install python3-boto3 python3-b2sdk
+++ apt_get_quiet install python3-boto3 python3-b2sdk
+++ DEBIAN_FRONTEND=noninteractive
+++ hide_output apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install python3-boto3 python3-b2sdk
++++ mktemp
+++ OUTPUT=/tmp/tmp.BGrL3T8Hv9
+++ set +e
+++ apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install python3-boto3 python3-b2sdk
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.BGrL3T8Hv9
+++ inst_dir=/usr/local/lib/mailinabox
+++ mkdir -p /usr/local/lib/mailinabox
+++ venv=/usr/local/lib/mailinabox/env
+++ '[' '!' -d /usr/local/lib/mailinabox/env ']'
+++ hide_output virtualenv -ppython3 /usr/local/lib/mailinabox/env
++++ mktemp
+++ OUTPUT=/tmp/tmp.BMr9k0aQy6
+++ set +e
+++ virtualenv -ppython3 /usr/local/lib/mailinabox/env
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.BMr9k0aQy6
+++ hide_output /usr/local/lib/mailinabox/env/bin/pip install --upgrade pip
++++ mktemp
+++ OUTPUT=/tmp/tmp.fLQUV8Nl87
+++ set +e
+++ /usr/local/lib/mailinabox/env/bin/pip install --upgrade pip
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.fLQUV8Nl87
+++ hide_output /usr/local/lib/mailinabox/env/bin/pip install --upgrade rtyaml 'email_validator>=1.0.0' exclusiveprocess flask dnspython python-dateutil expiringdict gunicorn 'qrcode[pil]' pyotp 'idna>=2.0.0' cryptography psutil postfix-mta-sts-resolver boto3 b2sdk
++++ mktemp
+++ OUTPUT=/tmp/tmp.VKHzxMRU20
+++ set +e
+++ /usr/local/lib/mailinabox/env/bin/pip install --upgrade rtyaml 'email_validator>=1.0.0' exclusiveprocess flask dnspython python-dateutil expiringdict gunicorn 'qrcode[pil]' pyotp 'idna>=2.0.0' cryptography psutil postfix-mta-sts-resolver boto3 b2sdk
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.VKHzxMRU20
++++ python_version
++++ python3 --version
++++ cut -d ' ' -f 2
++++ cut -d . -f 1,2
+++ '[' '!' -d /usr/local/lib/mailinabox/env/lib/python3.14/site-packages/gpg/ ']'
++++ python_version
++++ python3 --version
++++ cut -d ' ' -f 2
++++ cut -d . -f 1,2
+++ ln -s /usr/lib/python3/dist-packages/gpg/ /usr/local/lib/mailinabox/env/lib/python3.14/site-packages/
++++ get_os_code
+++++ lsb_release -is
++++ ID=Ubuntu
+++++ lsb_release -rs
++++ VER=26.04
++++ [[ Ubuntu == Debian ]]
++++ [[ Ubuntu == Ubuntu ]]
++++ [[ 26.04 == 20\.04 ]]
++++ [[ 26.04 == 22\.04 ]]
++++ [[ 26.04 == 26\.04 ]]
++++ echo 5
++++ return 0
+++ echo 5
+++ mkdir -p /home/user-data/backup
+++ '[' '!' -f /home/user-data/backup/secret_key.txt ']'
++++ umask 077
++++ openssl rand -base64 2048
+++ assets_dir=/usr/local/lib/mailinabox/vendor/assets
+++ rm -rf /usr/local/lib/mailinabox/vendor/assets
+++ mkdir -p /usr/local/lib/mailinabox/vendor/assets
+++ jquery_version=3.6.1
+++ jquery_url=https://code.jquery.com
+++ wget_verify https://code.jquery.com/jquery-3.6.1.min.js ea61688671d0c3044f2c5b2f2c4af0a6620ac6c2 /usr/local/lib/mailinabox/vendor/assets/jquery.min.js
+++ URL=https://code.jquery.com/jquery-3.6.1.min.js
+++ HASH=ea61688671d0c3044f2c5b2f2c4af0a6620ac6c2
+++ DEST=/usr/local/lib/mailinabox/vendor/assets/jquery.min.js
+++ CHECKSUM='ea61688671d0c3044f2c5b2f2c4af0a6620ac6c2  /usr/local/lib/mailinabox/vendor/assets/jquery.min.js'
+++ rm -f /usr/local/lib/mailinabox/vendor/assets/jquery.min.js
+++ hide_output wget -O /usr/local/lib/mailinabox/vendor/assets/jquery.min.js https://code.jquery.com/jquery-3.6.1.min.js
++++ mktemp
+++ OUTPUT=/tmp/tmp.japRxWF81U
+++ set +e
+++ wget -O /usr/local/lib/mailinabox/vendor/assets/jquery.min.js https://code.jquery.com/jquery-3.6.1.min.js
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.japRxWF81U
+++ echo 'ea61688671d0c3044f2c5b2f2c4af0a6620ac6c2  /usr/local/lib/mailinabox/vendor/assets/jquery.min.js'
+++ sha1sum --check --strict
+++ bootstrap_version=5.2.2
+++ bootstrap_url=https://github.com/twbs/bootstrap/releases/download/v5.2.2/bootstrap-5.2.2-dist.zip
+++ wget_verify https://github.com/twbs/bootstrap/releases/download/v5.2.2/bootstrap-5.2.2-dist.zip 740b34c22cef5c2f12a34f084b813ea308fedf74 /tmp/bootstrap.zip
+++ URL=https://github.com/twbs/bootstrap/releases/download/v5.2.2/bootstrap-5.2.2-dist.zip
+++ HASH=740b34c22cef5c2f12a34f084b813ea308fedf74
+++ DEST=/tmp/bootstrap.zip
+++ CHECKSUM='740b34c22cef5c2f12a34f084b813ea308fedf74  /tmp/bootstrap.zip'
+++ rm -f /tmp/bootstrap.zip
+++ hide_output wget -O /tmp/bootstrap.zip https://github.com/twbs/bootstrap/releases/download/v5.2.2/bootstrap-5.2.2-dist.zip
++++ mktemp
+++ OUTPUT=/tmp/tmp.yfIv7geUZX
+++ set +e
+++ wget -O /tmp/bootstrap.zip https://github.com/twbs/bootstrap/releases/download/v5.2.2/bootstrap-5.2.2-dist.zip
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.yfIv7geUZX
+++ echo '740b34c22cef5c2f12a34f084b813ea308fedf74  /tmp/bootstrap.zip'
+++ sha1sum --check --strict
+++ unzip -q /tmp/bootstrap.zip -d /usr/local/lib/mailinabox/vendor/assets
+++ mv /usr/local/lib/mailinabox/vendor/assets/bootstrap-5.2.2-dist /usr/local/lib/mailinabox/vendor/assets/bootstrap
+++ rm -f /tmp/bootstrap.zip
+++ fontawesome_version=6.2.1
+++ fontawesome_url=https://github.com/FortAwesome/Font-Awesome/releases/download/6.2.1/fontawesome-free-6.2.1-web.zip
+++ wget_verify https://github.com/FortAwesome/Font-Awesome/releases/download/6.2.1/fontawesome-free-6.2.1-web.zip cd0f2bcc9653b56e3e2dd82d6598aa6bbca8d796 /tmp/fontawesome.zip
+++ URL=https://github.com/FortAwesome/Font-Awesome/releases/download/6.2.1/fontawesome-free-6.2.1-web.zip
+++ HASH=cd0f2bcc9653b56e3e2dd82d6598aa6bbca8d796
+++ DEST=/tmp/fontawesome.zip
+++ CHECKSUM='cd0f2bcc9653b56e3e2dd82d6598aa6bbca8d796  /tmp/fontawesome.zip'
+++ rm -f /tmp/fontawesome.zip
+++ hide_output wget -O /tmp/fontawesome.zip https://github.com/FortAwesome/Font-Awesome/releases/download/6.2.1/fontawesome-free-6.2.1-web.zip
++++ mktemp
+++ OUTPUT=/tmp/tmp.HsjCbhruga
+++ set +e
+++ wget -O /tmp/fontawesome.zip https://github.com/FortAwesome/Font-Awesome/releases/download/6.2.1/fontawesome-free-6.2.1-web.zip
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.HsjCbhruga
+++ echo 'cd0f2bcc9653b56e3e2dd82d6598aa6bbca8d796  /tmp/fontawesome.zip'
+++ sha1sum --check --strict
+++ unzip -q /tmp/fontawesome.zip -d /usr/local/lib/mailinabox/vendor/assets
+++ mv /usr/local/lib/mailinabox/vendor/assets/fontawesome-free-6.2.1-web /usr/local/lib/mailinabox/vendor/assets/fontawesome
+++ rm -f /tmp/fontawesome.zip
+++ cat
++++ pwd
+++ chmod +x /usr/local/lib/mailinabox/start
+++ cp --remove-destination conf/mailinabox.service /lib/systemd/system/mailinabox.service
+++ rm -f /etc/systemd/system/mailinabox.service
+++ hide_output systemctl daemon-reload
++++ mktemp
+++ OUTPUT=/tmp/tmp.akPVekhPr8
+++ set +e
+++ systemctl daemon-reload
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.akPVekhPr8
+++ hide_output systemctl enable mailinabox.service
++++ mktemp
+++ OUTPUT=/tmp/tmp.9YsptQUMhx
+++ set +e
+++ systemctl enable mailinabox.service
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.9YsptQUMhx
+++ minute=15
+++ cat
++++ pwd
+++ restart_service mailinabox
+++ hide_output service mailinabox restart
++++ mktemp
+++ OUTPUT=/tmp/tmp.VRRv40Upxh
+++ set +e
+++ service mailinabox restart
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.VRRv40Upxh
+++ [[ -f mailinabox-ca.crt ]]
++ source setup/munin.sh
+++ source setup/functions.sh
++++ set -euo pipefail
++++ export OS_UNSUPPORTED=0
++++ OS_UNSUPPORTED=0
++++ export OS_DEBIAN_10=1
++++ OS_DEBIAN_10=1
++++ export OS_UBUNTU_2004=2
++++ OS_UBUNTU_2004=2
++++ export OS_DEBIAN_11=3
++++ OS_DEBIAN_11=3
++++ export OS_UBUNTU_2204=4
++++ OS_UBUNTU_2204=4
++++ export OS_UBUNTU_2604=5
++++ OS_UBUNTU_2604=5
+++ source /etc/mailinabox.conf
++++ STORAGE_USER=user-data
++++ STORAGE_ROOT=/home/user-data
++++ PRIMARY_HOSTNAME=box.example.com
++++ PUBLIC_IP=52.7.11.124
++++ PUBLIC_IPV6=
++++ PRIVATE_IP=172.17.0.2
++++ PRIVATE_IPV6=
++++ GNUPGHOME=/home/user-data/.gnupg/
++++ MTA_STS_MODE=enforce
++++ PGPKEY=D908BEBA81E9D6E2CFFE97683E32495B1C3255F3
+++ echo 'Installing Munin (system monitoring)...'
+++ apt_install munin munin-node libcgi-fast-perl
+++ apt_get_quiet install munin munin-node libcgi-fast-perl
+++ DEBIAN_FRONTEND=noninteractive
+++ hide_output apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install munin munin-node libcgi-fast-perl
+Installing Munin (system monitoring)...
++++ mktemp
+++ OUTPUT=/tmp/tmp.8EKkd3EifQ
+++ set +e
+++ apt-get -y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confnew install munin munin-node libcgi-fast-perl
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.8EKkd3EifQ
+++ cat
+++ chown munin. /var/log/munin/munin-cgi-html.log
+chown: warning: '.' should be ':': 'munin.'
+++ chown munin. /var/log/munin/munin-cgi-graph.log
+chown: warning: '.' should be ':': 'munin.'
+++ management/editconf.py /etc/munin/munin-node.conf -s host_name=box.example.com log_level=1
+++ munin-node-configure --shell --remove-also
+++ sh
+++ /bin/true
+++ find /etc/munin/plugins/ -lname /usr/share/munin/plugins/ntp_ -print0
+++ xargs -0 /bin/rm -f
++++ find /etc/munin/plugins/ '(' -lname /usr/share/munin/plugins/if_ -o -lname /usr/share/munin/plugins/if_err_ -o -lname /usr/share/munin/plugins/bonding_err_ ')'
+++ for f in $(find /etc/munin/plugins/ \( -lname /usr/share/munin/plugins/if_ -o -lname /usr/share/munin/plugins/if_err_ -o -lname /usr/share/munin/plugins/bonding_err_ \))
++++ echo /etc/munin/plugins/if_eth0
++++ sed 's/.*_//'
+++ IF=eth0
+++ grep -qFx up /sys/class/net/eth0/operstate
+++ for f in $(find /etc/munin/plugins/ \( -lname /usr/share/munin/plugins/if_ -o -lname /usr/share/munin/plugins/if_err_ -o -lname /usr/share/munin/plugins/bonding_err_ \))
++++ echo /etc/munin/plugins/if_err_eth0
++++ sed 's/.*_//'
+++ IF=eth0
+++ grep -qFx up /sys/class/net/eth0/operstate
+++ mkdir -p /var/lib/munin-node/plugin-state/
++++ pwd
+++ ln -sf /opt/mailinabox/management/munin_start.sh /usr/local/lib/mailinabox/munin_start.sh
+++ chmod 0744 /usr/local/lib/mailinabox/munin_start.sh
+++ cp --remove-destination conf/munin.service /lib/systemd/system/munin.service
+++ rm -f /etc/systemd/system/munin.service
+++ hide_output systemctl daemon-reload
++++ mktemp
+++ OUTPUT=/tmp/tmp.Eh2oHeVBe7
+++ set +e
+++ systemctl daemon-reload
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.Eh2oHeVBe7
+++ hide_output systemctl unmask munin.service
++++ mktemp
+++ OUTPUT=/tmp/tmp.Lu3UUio6qS
+++ set +e
+++ systemctl unmask munin.service
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.Lu3UUio6qS
+++ hide_output systemctl enable munin.service
++++ mktemp
+++ OUTPUT=/tmp/tmp.F6yoFqw9w6
+++ set +e
+++ systemctl enable munin.service
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.F6yoFqw9w6
+++ restart_service munin
+++ hide_output service munin restart
++++ mktemp
+++ OUTPUT=/tmp/tmp.vwxV5MWgYE
+++ set +e
+++ service munin restart
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.vwxV5MWgYE
+++ restart_service munin-node
+++ hide_output service munin-node restart
++++ mktemp
+++ OUTPUT=/tmp/tmp.XBu9HVFvtZ
+++ set +e
+++ service munin-node restart
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.XBu9HVFvtZ
+++ '[' '!' -f /var/run/munin/munin-update.lock ']'
+++ sudo -H -u munin munin-cron
++ cat
+++ pwd
++ chmod 744 /usr/local/sbin/miabadm
++ nc -z -w 4 127.0.0.1 10222
+Connection to 127.0.0.1 10222 port [tcp/*] succeeded!
++ tools/dns_update
+updated DNS: box.example.com
++ tools/web_update
+'box.example.com'+ restart_service fail2ban
++ hide_output service fail2ban restart
+++ mktemp
++ OUTPUT=/tmp/tmp.4GzmuR6Z9G
++ set +e
++ service fail2ban restart
++ E=0
++ set -e
++ '[' 0 '!=' 0 ']'
++ rm -f /tmp/tmp.4GzmuR6Z9G
++ source setup/firstuser.sh
++++ management/cli.py user
+++ '[' -z '' ']'
+++ '[' -z '' ']'
+++ '[' -z 1 ']'
++++ echo box.example.com
++++ sed -e 's/^box\.//'
+++ EMAIL_ADDR=admin@example.com
+++ EMAIL_PW=12345678
+++ echo
+++ echo 'Creating a new administrative mail account for admin@example.com with password 12345678.'
+
+Creating a new administrative mail account for admin@example.com with password 12345678.
+
+++ echo
+++ management/cli.py user add admin@example.com 12345678
+mail user added
+added noreply address "noreply-daemon@box.example.com"
+updated DNS: example.com
+web updated
+
+++ hide_output management/cli.py user make-admin admin@example.com
++++ mktemp
+++ OUTPUT=/tmp/tmp.OdD2sfg3It
+++ set +e
+++ management/cli.py user make-admin admin@example.com
+++ E=0
+++ set -e
+++ '[' 0 '!=' 0 ']'
+++ rm -f /tmp/tmp.OdD2sfg3It
+++ management/cli.py alias add administrator@box.example.com admin@example.com
+++ management/mailconfig.py update
+/opt/mailinabox/management/ssl_certificates.py:106: CryptographyDeprecationWarning: Properties that return a naïve datetime object have been deprecated. Please switch to not_valid_before_utc.
+  cert["cert"].not_valid_before <= now <= cert["cert"].not_valid_after,
+/opt/mailinabox/management/ssl_certificates.py:106: CryptographyDeprecationWarning: Properties that return a naïve datetime object have been deprecated. Please switch to not_valid_after_utc.
+  cert["cert"].not_valid_before <= now <= cert["cert"].not_valid_after,
+/opt/mailinabox/management/ssl_certificates.py:119: CryptographyDeprecationWarning: Properties that return a naïve datetime object have been deprecated. Please switch to not_valid_after_utc.
+  cert["cert"].not_valid_after,
+updated DNS: OpenDKIM configuration
+
+
+-----------------------------------------------
+Mail-in-a-Box uses Let's Encrypt to provision free SSL/TLS certificates
+to enable HTTPS connections to your box. We're automatically
+agreeing you to their subscriber agreement. See https://letsencrypt.org.
+
++ '[' '!' -d /home/user-data/ssl/lets_encrypt/accounts/acme-v02.api.letsencrypt.org/ ']'
++ echo
++ echo -----------------------------------------------
++ echo 'Mail-in-a-Box uses Let'\''s Encrypt to provision free SSL/TLS certificates'
++ echo 'to enable HTTPS connections to your box. We'\''re automatically'
++ echo 'agreeing you to their subscriber agreement. See https://letsencrypt.org.'
++ echo
++ certbot register --register-unsafely-without-email --agree-tos --config-dir /home/user-data/ssl/lets_encrypt
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+Account registered.
++ echo
++ echo -----------------------------------------------
++ echo
++ echo Your Mail-in-a-Box is running.
++ echo
+
+-----------------------------------------------
+
+Your Mail-in-a-Box is running.
+
++ echo Please log in to the control panel for further instructions at:
++ echo
+Please log in to the control panel for further instructions at:
+
++ management/status_checks.py --check-primary-hostname
+/opt/mailinabox/management/status_checks.py:325: SyntaxWarning: "\s" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  if re.search("\nPasswordAuthentication\s+yes", sshd) \
+/opt/mailinabox/management/status_checks.py:326: SyntaxWarning: "\s" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  or not re.search("\nPasswordAuthentication\s+no", sshd):
+/opt/mailinabox/management/status_checks.py:1574: SyntaxWarning: "\s" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  message = re.sub("\n\s*", " ", message)
+/opt/mailinabox/management/status_checks.py:1575: SyntaxWarning: "\s" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  words = re.split("(\s+)", message)
+https://52.7.11.124/admin
+
+You will be alerted that the website has an invalid certificate. Check that
+the certificate fingerprint matches:
+
++ echo https://52.7.11.124/admin
++ echo
++ echo You will be alerted that the website has an invalid certificate. Check that
++ echo the certificate fingerprint matches:
++ echo
++ openssl x509 -in /home/user-data/ssl/ssl_certificate.pem -noout -fingerprint -sha256
++ sed 's/SHA256 Fingerprint=//'
+sha256 Fingerprint=DB:B3:7F:05:9D:24:21:91:D6:DF:56:31:31:3F:5C:1E:F4:E5:89:58:81:E1:CF:88:C2:43:4E:E5:FF:39:B2:03
+
+Then you can confirm the security exception and continue.
+
++ echo
++ echo Then you can confirm the security exception and continue.
++ echo
