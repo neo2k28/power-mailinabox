@@ -544,11 +544,25 @@ def post_install_func(env):
 	# restart postfix and dovecot.
 	system_ssl_certificate = os.path.join(
 		os.path.join(env["STORAGE_ROOT"], 'ssl', 'ssl_certificate.pem'))
-	if cert and os.readlink(system_ssl_certificate) != cert['certificate']:
+	# The first certificate created during setup is a regular file. readlink
+	# raises EINVAL on it. If no issued certificate exists yet, the chosen
+	# file is this same path and must not be replaced with a symlink to itself.
+	ssl_certificate = cert['certificate'] if cert else None
+	same_file = False
+	if ssl_certificate:
+		try:
+			same_file = os.path.samefile(ssl_certificate, system_ssl_certificate)
+		except OSError:
+			same_file = os.path.realpath(ssl_certificate) == os.path.realpath(system_ssl_certificate)
+	try:
+		current_target = os.readlink(system_ssl_certificate)
+	except OSError:
+		current_target = None
+	if ssl_certificate and not same_file and current_target != ssl_certificate:
 		# Update symlink.
 		ret.append("updating primary certificate")
-		ssl_certificate = cert['certificate']
-		os.unlink(system_ssl_certificate)
+		if os.path.lexists(system_ssl_certificate):
+			os.unlink(system_ssl_certificate)
 		os.symlink(ssl_certificate, system_ssl_certificate)
 
 		# Restart postfix and dovecot so they pick up the new file.
