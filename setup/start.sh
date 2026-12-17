@@ -7,12 +7,12 @@ source setup/functions.sh # load our functions
 # A minimal Ubuntu image does not ship these, and setup needs them
 # before the rest of the package installation.
 missing=
-for cmd in lsb_release hostname sudo ip curl; do
+for cmd in lsb_release hostname sudo ip curl python3; do
 	command -v "$cmd" >/dev/null 2>&1 || missing=1
 done
 if [ -n "${missing:-}" ]; then
 	apt-get update
-	DEBIAN_FRONTEND=noninteractive apt-get install -y lsb-release hostname sudo iproute2 curl ca-certificates
+	DEBIAN_FRONTEND=noninteractive apt-get install -y lsb-release hostname sudo iproute2 curl ca-certificates python3
 fi
 
 # Check system setup: Are we running as root on Ubuntu 18.04 on a
