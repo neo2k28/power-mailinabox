@@ -6,6 +6,9 @@ on:
       - ubuntu-26.04
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   install:
     runs-on: ubuntu-26.04
@@ -49,19 +52,40 @@ jobs:
 
       - name: Install Mail-in-a-Box
         run: |
-          docker exec miab bash -lc '
+          set +e
+          docker exec miab /bin/bash -c '
             set -euo pipefail
             grep -q "[[:space:]]box.example.com" /etc/hosts || echo "127.0.1.1 box.example.com" >> /etc/hosts
             cd /opt/mailinabox
             export NONINTERACTIVE=1
             export SKIP_NETWORK_CHECKS=1
+            export DISABLE_FIREWALL=1
             export DEBIAN_FRONTEND=noninteractive
             export NEEDRESTART_MODE=a
             export PRIMARY_HOSTNAME=box.example.com
             export PUBLIC_IP=auto
             export PUBLIC_IPV6=auto
-            bash setup/start.sh
-          '
+            bash -x setup/start.sh
+          ' > "$RUNNER_TEMP/install.log" 2>&1
+          code=$?
+          tail -n 150 "$RUNNER_TEMP/install.log"
+          exit "$code"
+
+      - name: Publish the installer log
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s "$RUNNER_TEMP/install.log" ]; then
+            echo "installer did not write a log" > "$RUNNER_TEMP/install.log"
+          fi
+          work=$(mktemp -d)
+          git -C "$work" init
+          git -C "$work" checkout -b ci-logs
+          cp "$RUNNER_TEMP/install.log" "$work/install.log"
+          git -C "$work" add install.log
+          git -C "$work" -c user.email="actions@users.noreply.github.com" -c user.name="github-actions" commit -m "Installer log ${GITHUB_SHA}"
+          git -C "$work" push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci-logs
 
       - name: Check that mail services started
         if: always()
