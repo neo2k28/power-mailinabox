@@ -7,10 +7,13 @@ if [ -z "$(management/cli.py user)" ]; then
 	if [ -z "${EMAIL_ADDR:-}" ]; then
 		# In an interactive shell, ask the user for an email address.
 		if [ -z "${NONINTERACTIVE:-}" ]; then
+			MAIL_DOMAIN=$(echo "$(get_default_hostname)" | sed -e 's/^box\.//')
 			input_box "Mail Account" \
 				"Let's create your first mail account.
+				\n\nUse admin@ on the main domain, not on the box. hostname.
+				admin@box.$MAIL_DOMAIN is only an automatic forward.
 				\n\nWhat email address do you want?" \
-				me@$(get_default_hostname) \
+				admin@$MAIL_DOMAIN \
 				EMAIL_ADDR
 
 			if [ -z "$EMAIL_ADDR" ]; then
@@ -33,8 +36,8 @@ if [ -z "$(management/cli.py user)" ]; then
 		# But in a non-interactive shell, just make something up.
 		# This is normally for testing.
 		else
-			# Use me@PRIMARY_HOSTNAME
-			EMAIL_ADDR=admin@$PRIMARY_HOSTNAME
+			# Mailboxes live on the domain, not on the box. hostname.
+			EMAIL_ADDR=admin@$(echo "$PRIMARY_HOSTNAME" | sed -e 's/^box\.//')
 			EMAIL_PW=12345678
 			echo
 			echo "Creating a new administrative mail account for $EMAIL_ADDR with password $EMAIL_PW."

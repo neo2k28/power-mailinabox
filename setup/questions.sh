@@ -37,6 +37,11 @@ if [ -z "${PRIMARY_HOSTNAME:-}" ]; then
 		# provide the best default for the box's hostname.
 		input_box "Your Email Address" \
 "What email address are you setting this box up to manage?
+\n\nMailboxes belong on the main domain, for example admin@$DEFAULT_DOMAIN_GUESS.
+The machine name should stay box.$DEFAULT_DOMAIN_GUESS, so the main domain
+stays free for mail. Later accounts use the same domain.
+\n\nadmin@box.$DEFAULT_DOMAIN_GUESS is created automatically as a forward to
+the administrator. It is not a login account.
 \n\nThe part after the @-sign must be a domain name or subdomain
 that you control. You can add other email addresses to this
 box later (including email addresses on other domain names
@@ -44,7 +49,7 @@ or subdomains you control).
 \n\nWe've guessed an email address. Backspace it and type in what
 you really want.
 \n\nEmail Address:" \
-			"me@$DEFAULT_DOMAIN_GUESS" \
+			"admin@$DEFAULT_DOMAIN_GUESS" \
 			EMAIL_ADDR
 
 		if [ -z "$EMAIL_ADDR" ]; then

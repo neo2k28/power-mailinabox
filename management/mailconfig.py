@@ -402,7 +402,7 @@ def add_mail_user(email, pw, privs, quota, env):
 		return (
 			"User account email addresses may only use the lowercase ASCII letters a-z, the digits 0-9, underscore (_), hyphen (-), and period (.).",
 			400)
-	elif is_dcv_address(email) and email != "admin@" + env['PRIMARY_HOSTNAME'] and len(get_mail_users(env)) > 0:
+	elif is_dcv_address(email) and len(get_mail_users(env)) > 0:
 		# Make domain control validation hijacking a little harder to mess up by preventing the usual
 		# addresses used for DCV from being user accounts. Except let it be the first account because
 		# during box setup the user won't know the rules.
@@ -859,8 +859,6 @@ def kick(env, mail_result=None):
 	for alias in required_aliases:
 		if alias == administrator:
 			continue  # don't make an alias from the administrator to itself --- this alias must be created manually
-		if alias == "admin@" + env['PRIMARY_HOSTNAME']:
-			continue  # this address is the administrator mailbox, not a role alias
 		auto_aliases[alias] = administrator
 
 	# Add domain maps from Unicode forms of IDNA domains to the ASCII forms stored in the alias table.

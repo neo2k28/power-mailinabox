@@ -68,6 +68,19 @@ If the machine is behind an external firewall or NAT, the following **inbound po
 - `995/tcp`
 - `4190/tcp`
 
+# Имена при установке
+
+Имя сервера и почтовые ящики — разные вещи. Префикс `box` нужен только чтобы не занимать основной домен.
+
+Для `eggmail.ru` это выглядит так:
+
+- сервер: `box.eggmail.ru`
+- первый ящик и вход в панель: `admin@eggmail.ru`
+- следующие ящики тоже на `eggmail.ru`, например `user@eggmail.ru`
+- `admin@box.eggmail.ru` создаётся сам и только пересылает почту администратору. Это не учётная запись
+
+То же правило для любого домена: ящики на `example.com`, имя машины `box.example.com`.
+
 # Installation
 
 1. Power Mail-in-a-Box uses `ufw` to configure it's internal firewall. If your cloud provider requires you to use another tool (usually it does not, but <small>\*cough\* _Oracle Cloud_ \*cough\*</small>), you can follow [these instructions](https://github.com/ddavness/power-mailinabox/discussions/21).
