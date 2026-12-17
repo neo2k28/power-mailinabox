@@ -689,10 +689,15 @@ def build_sshfp_records():
 		# As such, we have no SSHFP records to return
 		return []
 
-	keys = shell("check_output", [
-		"ssh-keyscan", "-t", "rsa,dsa,ecdsa,ed25519", "-p",
-		str(port), "localhost"
-	])
+	# OpenSSH 10 dropped the DSA key type. Asking for it makes ssh-keyscan
+	# exit before printing any keys.
+	try:
+		keys = shell("check_output", [
+			"ssh-keyscan", "-t", "rsa,ecdsa,ed25519", "-p",
+			str(port), "localhost"
+		])
+	except Exception:
+		return []
 	keys = sorted(keys.split("\n"))
 
 	for key in keys:
