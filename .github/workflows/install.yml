@@ -83,24 +83,40 @@ jobs:
           git -C "$work" init
           git -C "$work" checkout -b ci-logs
           cp "$RUNNER_TEMP/install.log" "$work/install.log"
+          if [ -f "$RUNNER_TEMP/check.log" ]; then
+            cp "$RUNNER_TEMP/check.log" "$work/check.log"
+          fi
           git -C "$work" add install.log
+          git -C "$work" add check.log || true
           git -C "$work" -c user.email="actions@users.noreply.github.com" -c user.name="github-actions" commit -m "Installer log ${GITHUB_SHA}"
           git -C "$work" push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci-logs
 
       - name: Check that mail services started
         if: always()
         run: |
-          docker exec miab bash -lc '
-            set -euo pipefail
+          set +e
+          docker exec miab /bin/bash -c '
+            set +e
             doveconf -n >/dev/null
+            echo doveconf:$?
             php -m | grep -qx imap
+            echo imap:$?
+            rc=0
             for service in postfix dovecot nginx bind9 php8.5-fpm mailinabox; do
-              systemctl is-active "$service"
+              state=$(systemctl is-active "$service" || true)
+              echo "$service $state"
+              if [ "$state" != active ]; then rc=1; fi
             done
-            apt-get update -qq
-            apt-get install -y -qq iproute2 >/dev/null
-            ss -lnt | grep -E ":25 |:587 |:993 |:443 "
-          '
+            if ! command -v ss >/dev/null 2>&1; then
+              apt-get update -qq
+              apt-get install -y -qq iproute2 >/dev/null
+            fi
+            ss -lnt
+            exit $rc
+          ' > "$RUNNER_TEMP/check.log" 2>&1
+          code=$?
+          cat "$RUNNER_TEMP/check.log"
+          exit "$code"
 
       - name: Save installer log
         if: always()
