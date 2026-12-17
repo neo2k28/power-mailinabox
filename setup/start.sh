@@ -25,7 +25,9 @@ source setup/preflight.sh
 # Python may not be able to read/write files. This is also
 # in the management daemon startup script and the cron script.
 
-# Make sure we have locales at all (some images are THAT minimal)
+# Make sure we have locales at all (some images are THAT minimal).
+# A freshly built image may have empty apt lists.
+apt-get update
 apt_get_quiet install locales
 
 if ! locale -a | grep en_US.utf8 > /dev/null; then
