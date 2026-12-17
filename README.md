@@ -1,5 +1,5 @@
 # Power Mail-in-a-Box
-## **[Installation](#installation)** (current version: v60.5)
+## **[Installation](#installation)** (branch: `ubuntu-26.04`)
 ## **[Upgrading Quick Start](#upgrading)**
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/davness)
@@ -38,11 +38,11 @@ The machine this appliance will be installed on needs to have the following spec
 - 1 CPU core;
 - 512MB of RAM (**at least 1GB** is recommended);
 - 10GB of disk;
-- **One of the following operating systems:**
-- - Debian GNU/Linux 11 (Bullseye)
-- - Ubuntu LTS 20.04 (Focal Fossa)
-- - Ubuntu LTS 22.04 (Jammy Jellyfish)
-- - Ubuntu LTS 26.04 (Resolute Raccoon) — port in progress on branch `ubuntu-26.04`
+- **Ubuntu 26.04 LTS (Resolute Raccoon).** This branch installs only on that release.
+
+Debian 11, Ubuntu 20.04 and Ubuntu 22.04 stay on [Power Mail-in-a-Box v60.5](https://github.com/ddavness/power-mailinabox). The command on power-mailinabox.net installs that project, not this branch.
+
+This port runs Postfix 3.10, Dovecot 2.4, nginx, PHP 8.5, Nextcloud 35 and Roundcube 1.7. Ubuntu 26.04 has no `php-imap` package, so setup builds that extension from source. A later PHP update can require the extension to be built again.
 
 ## Legacy Support
 The following distributions are no longer supported for the latest version, but they used to be supported at a earlier time:
@@ -91,25 +91,29 @@ sudo apt install curl locales
 sudo dpkg-reconfigure locales
 ```
 
-3. Run the following command, and then follow the instructions that appear on the screen:
+3. Run the installer for this branch, then follow the instructions on the screen:
 ```
-curl -L https://power-mailinabox.net/setup.sh | sudo bash
+curl -sL https://raw.githubusercontent.com/neo2k28/power-mailinabox/ubuntu-26.04/setup/bootstrap.sh | sudo bash
 ```
+
+On Ubuntu 26.04 the script clones `ubuntu-26.04` from this repository. The hostname and the mailboxes are different names: see [Имена при установке](#имена-при-установке).
 
 # Upgrading
 
-To upgrade an existing box to the latest version, run the same command as you do to perform a new installation:
+On a machine already installed from this branch, run the same command:
 
 ```
-curl -L https://power-mailinabox.net/setup.sh | sudo bash
+curl -sL https://raw.githubusercontent.com/neo2k28/power-mailinabox/ubuntu-26.04/setup/bootstrap.sh | sudo bash
 ```
+
+It fetches `ubuntu-26.04` and runs setup again. There is no release tag on this branch yet, so the admin panel reports the Mail-in-a-Box version as Unknown.
 
 ## Installing or upgrading to a different version
-If for some reason you wish to install a different version (for example, an older version for a workaround, or a beta/release candidate version for testing), you can use the following command.
+
+Older Power Mail-in-a-Box releases, including v60.5, are the upstream project and do not run on Ubuntu 26.04:
 
 ```
 curl -L https://power-mailinabox.net/<VERSION>/setup.sh | sudo bash
 ```
-Where `<VERSION>` is the version you want to install. (**Example:** `v60.0`).
 
 > ⚠️ **Downgrading might not always be possible and is not supported!** Make sure you know what you're doing before doing so.
