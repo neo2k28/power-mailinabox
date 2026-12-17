@@ -1,0 +1,83 @@
+name: Install on Ubuntu 26.04
+
+on:
+  push:
+    branches:
+      - ubuntu-26.04
+  workflow_dispatch:
+
+jobs:
+  install:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build a clean Ubuntu 26.04 system
+        run: |
+          cat > "$RUNNER_TEMP/Dockerfile" << 'EOF'
+          FROM ubuntu:26.04
+          ENV DEBIAN_FRONTEND=noninteractive
+          RUN apt-get update \
+            && apt-get install -y --no-install-recommends systemd systemd-sysv dbus ca-certificates \
+            && apt-get clean \
+            && rm -rf /var/lib/apt/lists/* \
+            && ln -sf /usr/lib/systemd/system/multi-user.target /etc/systemd/system/default.target
+          STOPSIGNAL SIGRTMIN+3
+          CMD ["/sbin/init"]
+          EOF
+          docker build -t miab-systemd -f "$RUNNER_TEMP/Dockerfile" "$RUNNER_TEMP"
+
+      - name: Boot the system
+        run: |
+          docker run -d --name miab --privileged --cgroupns=host \
+            --hostname box.example.com \
+            -v /sys/fs/cgroup:/sys/fs/cgroup \
+            -v "$GITHUB_WORKSPACE:/opt/mailinabox" \
+            miab-systemd
+          for _ in $(seq 1 30); do
+            state=$(docker exec miab systemctl is-system-running || true)
+            echo "systemd: $state"
+            case "$state" in
+              running|degraded) exit 0 ;;
+            esac
+            sleep 2
+          done
+          docker logs miab
+          exit 1
+
+      - name: Install Mail-in-a-Box
+        run: |
+          docker exec miab bash -lc '
+            set -euo pipefail
+            grep -q "[[:space:]]box.example.com" /etc/hosts || echo "127.0.1.1 box.example.com" >> /etc/hosts
+            cd /opt/mailinabox
+            export NONINTERACTIVE=1
+            export SKIP_NETWORK_CHECKS=1
+            export DEBIAN_FRONTEND=noninteractive
+            export NEEDRESTART_MODE=a
+            export PRIMARY_HOSTNAME=box.example.com
+            export PUBLIC_IP=auto
+            export PUBLIC_IPV6=auto
+            bash setup/start.sh
+          '
+
+      - name: Check that mail services started
+        if: always()
+        run: |
+          docker exec miab bash -lc '
+            set -euo pipefail
+            doveconf -n >/dev/null
+            php -m | grep -qx imap
+            for service in postfix dovecot nginx bind9 php8.5-fpm mailinabox; do
+              systemctl is-active "$service"
+            done
+            apt-get update -qq
+            apt-get install -y -qq iproute2 >/dev/null
+            ss -lnt | grep -E ":25 |:587 |:993 |:443 "
+          '
+
+      - name: Save installer log
+        if: always()
+        run: docker logs miab > "$RUNNER_TEMP/systemd.log" || true

@@ -22,9 +22,12 @@ source setup/functions.sh # load our functions
 echo "Installing SpamAssassin..."
 apt_install spampd razor pyzor libmail-dkim-perl
 
-# Allow spamassassin to download new rules.
-management/editconf.py /etc/default/spamassassin \
-	CRON=1
+# Allow spamassassin to download new rules. Ubuntu 26.04 uses a systemd
+# timer instead of CRON=1 in /etc/default/spamassassin.
+if [ -f /etc/default/spamassassin ]; then
+	management/editconf.py /etc/default/spamassassin CRON=1
+fi
+systemctl enable --now spamassassin-maintenance.timer >/dev/null 2>&1 || true
 
 # Configure pyzor, which is a client to a live database of hashes of
 # spam emails. Set the pyzor configuration directory to something sane.
@@ -41,15 +44,20 @@ echo "public.pyzor.org:24441" > /etc/spamassassin/pyzor/servers
 # check with: pyzor --homedir /etc/mail/spamassassin/pyzor ping
 
 # Configure spampd:
-# * Pass messages on to docevot on port 10026. This is actually the default setting but we don't
-#   want to lose track of it. (We've configured Dovecot to listen on this port elsewhere.)
-# * Increase the maximum message size of scanned messages from the default of 64KB to 500KB, which
-#   is Spamassassin (spamc)'s own default. Specified in KBytes.
-# * Disable localmode so Pyzor, DKIM and DNS checks can be used.
-management/editconf.py /etc/default/spampd \
-	DESTPORT=10026 \
-	ADDOPTS="\"--maxsize=2000\"" \
-	LOCALONLY=0
+# * Pass messages on to Dovecot on port 10026.
+# * Increase the maximum message size of scanned messages. Specified in KBytes.
+# * Disable local-only so Pyzor, DKIM and DNS checks can be used.
+# Ubuntu 26.04 reads /etc/spampd.cfg. Older releases used /etc/default/spampd.
+if [ -f /etc/spampd.cfg ]; then
+	sed -i 's/^local-only.*/local-only = 0/' /etc/spampd.cfg
+	sed -i 's/^relayport.*/relayport = 10026/' /etc/spampd.cfg
+	grep -q '^maxsize' /etc/spampd.cfg || echo 'maxsize = 2000' >> /etc/spampd.cfg
+elif [ -f /etc/default/spampd ]; then
+	management/editconf.py /etc/default/spampd \
+		DESTPORT=10026 \
+		ADDOPTS="\"--maxsize=2000\"" \
+		LOCALONLY=0
+fi
 
 # Spamassassin normally wraps spam as an attachment inside a fresh
 # email with a report about the message. This also protects the user
@@ -148,7 +156,7 @@ rm -f /etc/dovecot/conf.d/99-local-spampd.conf /usr/bin/sa-learn-pipe.sh /usr/lo
 
 # Create empty bayes training data (if it doesn't exist). Once the files exist,
 # ensure they are group-writable so that the Dovecot process has access.
-sudo -u spampd /usr/bin/sa-learn --sync 2>/dev/null
+sudo -u spampd /usr/bin/sa-learn --sync 2>/dev/null || true
 chmod -R 660 $STORAGE_ROOT/mail/spamassassin
 chmod 770 $STORAGE_ROOT/mail/spamassassin
 

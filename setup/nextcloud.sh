@@ -429,8 +429,13 @@ management/editconf.py /etc/php/$(php_version)/fpm/php.ini -c ';' \
 	max_execution_time=600 \
 	short_open_tag=On
 
-# Set Nextcloud recommended opcache settings
-management/editconf.py /etc/php/$(php_version)/cli/conf.d/10-opcache.ini -c ';' \
+# Set Nextcloud recommended opcache settings. PHP 8.5 ships OPcache built-in
+# and no longer installs /etc/php/*/cli/conf.d/10-opcache.ini.
+opcache_ini=/etc/php/$(php_version)/mods-available/opcache.ini
+touch "$opcache_ini"
+ln -sfn ../mods-available/opcache.ini /etc/php/$(php_version)/cli/conf.d/10-opcache.ini
+ln -sfn ../mods-available/opcache.ini /etc/php/$(php_version)/fpm/conf.d/10-opcache.ini
+management/editconf.py "$opcache_ini" -c ';' \
 	opcache.enable=1 \
 	opcache.enable_cli=1 \
 	opcache.interned_strings_buffer=8 \

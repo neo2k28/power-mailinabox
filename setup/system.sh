@@ -14,13 +14,22 @@ source setup/functions.sh # load our functions
 echo $PRIMARY_HOSTNAME > /etc/hostname
 hostname $PRIMARY_HOSTNAME
 
+# This hostname is served by the DNS on this machine, so it does not resolve
+# until that DNS is running. A local record lets Postfix and hostname -f work
+# during installation.
+if ! grep -qE "[[:space:]]${PRIMARY_HOSTNAME}([[:space:]]|\$)" /etc/hosts; then
+	echo "127.0.1.1 ${PRIMARY_HOSTNAME}" >> /etc/hosts
+fi
+
 # ### Enable IPv6 at Kernel Level
 
 # This doesn't mean that the cloud provider must provide IPv6 connectivity. We just want
 # the loopback interface to also work on IPv6 (that is, we want :: to be available). This
 # is required because apparently nsd expects this to exist.
 
-management/editconf.py /etc/sysctl.conf "net.ipv6.conf.lo.disable_ipv6 = 0"
+# Ubuntu 26.04 does not ship /etc/sysctl.conf. sysctl --system reads this drop-in.
+mkdir -p /etc/sysctl.d
+printf '%s\n' 'net.ipv6.conf.lo.disable_ipv6 = 0' > /etc/sysctl.d/60-mailinabox-ipv6.conf
 hide_output sysctl --system
 
 # ### Fix permissions
@@ -221,7 +230,7 @@ fi
 # less likely to stall for very long.
 
 echo Initializing system random number generator...
-dd if=/dev/random of=/dev/urandom bs=1 count=32 2> /dev/null
+dd if=/dev/random of=/dev/urandom bs=1 count=32 2> /dev/null || true
 
 # This is supposedly sufficient. But because we're not sure if hardware entropy
 # is really any good on virtualized systems, we'll also seed from Ubuntu's
@@ -229,8 +238,8 @@ dd if=/dev/random of=/dev/urandom bs=1 count=32 2> /dev/null
 
 if ! pollinate -q -r --strict 2> /dev/null; then
 	# In the case pollinate is ill-configured (e.g. server is example.com), try using a server we know that works
-	# Even if this fails - don't bail and carry on.
-	pollinate -q -r -s entropy.ubuntu.com 2> /dev/null
+	# Even if this fails - don't bail and carry on. set -e would otherwise abort here.
+	pollinate -q -r -s entropy.ubuntu.com 2> /dev/null || true
 fi
 
 # Between these two, we really ought to be all set.
@@ -353,13 +362,17 @@ fi
 # installing bind9 or else apt won't be able to resolve a server to
 # download bind9 from.
 rm -f /etc/resolv.conf
-management/editconf.py /etc/systemd/resolved.conf DNSStubListener=no
+if [ -f /etc/systemd/resolved.conf ]; then
+	management/editconf.py /etc/systemd/resolved.conf DNSStubListener=no
+fi
 echo "nameserver 127.0.0.1" > /etc/resolv.conf
 
 # Restart the DNS services.
 
 restart_service bind9
-systemctl restart systemd-resolved
+if systemctl cat systemd-resolved.service >/dev/null 2>&1; then
+	systemctl restart systemd-resolved
+fi
 
 # ### Fail2Ban Service
 

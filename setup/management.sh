@@ -21,8 +21,9 @@ apt_install python3-pip python3-gpg virtualenv certbot rsync duplicity librsync2
 
 # b2sdk is used for Backblaze backups.
 # boto3 is used for Amazon S3 backups.
-# Both are installed outside the virtualenv so the system duplicity can import them.
-hide_output pip3 install --upgrade b2sdk boto3
+# Both must be importable by the system duplicity. Ubuntu 26.04 blocks system pip
+# (PEP 668), and both libraries are packaged.
+apt_install python3-boto3 python3-b2sdk
 
 # Create a virtualenv for the installation of Python 3 packages
 # used by the management daemon.
@@ -129,7 +130,8 @@ exec gunicorn -b localhost:10222 -w 1 --timeout 630 wsgi:app
 EOF
 chmod +x $inst_dir/start
 cp --remove-destination conf/mailinabox.service /lib/systemd/system/mailinabox.service # target was previously a symlink so remove it first
-hide_output systemctl link -f /lib/systemd/system/mailinabox.service
+# systemd refuses to enable a unit that systemctl link created.
+rm -f /etc/systemd/system/mailinabox.service
 hide_output systemctl daemon-reload
 hide_output systemctl enable mailinabox.service
 
