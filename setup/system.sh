@@ -361,7 +361,11 @@ fi
 # which is where bind9 will be running. Obviously don't do this before
 # installing bind9 or else apt won't be able to resolve a server to
 # download bind9 from.
-rm -f /etc/resolv.conf
+# Docker bind-mounts /etc/resolv.conf, so unlinking it fails with
+# "Device or resource busy". Overwrite the file in that case.
+if ! rm -f /etc/resolv.conf 2>/dev/null; then
+	:
+fi
 if [ -f /etc/systemd/resolved.conf ]; then
 	management/editconf.py /etc/systemd/resolved.conf DNSStubListener=no
 fi
